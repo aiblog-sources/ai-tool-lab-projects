@@ -1,0 +1,14 @@
+{
+ "tag": "hud-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 3978,
+ "p99": 7578,
+ "max": 10386,
+ "max_over_median": 2.61,
+ "top_avg": "src/main.c:301",
+ "top_spike": "src/main.c:129",
+ "top_spike_extra": 2119
+}

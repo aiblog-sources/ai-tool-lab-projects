@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 13,961 (11% of a frame), p90 23,553, p99 23,606, max 95,153 (74%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    1,947      2,624        677    100% /  26%        src/main.c:87  p->y  += p->vy;
+    1,784      1,784          0     10% /   0%        src/main.c:62  particles[i].vx    = (dx * spd) / 64;
+    1,763      1,763          0     10% /   0%        src/main.c:63  particles[i].vy    = (dy * spd) / 64;
+    1,519      2,048        529    100% /  26%        src/main.c:86  p->x  += p->vx;
+    1,326      1,326          0     10% /   0%        src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+    1,013      1,376        362    100% /  26%        src/main.c:79  p->life--;
+      878      1,184        306    100% /  26%        src/main.c:88  p->vy += GRAVITY;
+      786        786          0     10% /   0%        src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    4,472 /loop  src/main.c:147  SYS_doVBlankProcess();
+ 2.    2,755 /loop  src/main.c:96  VDP_setSprite(i, px, py, SPRITE_SIZE(1, 1), attr);
+ 3.    2,554 /loop  src/main.c:133  JOY_update();
+ 4.    1,564 /loop  src/main.c:73  for (u16 i = 0; i < PARTICLE_COUNT; i++)
+ 5.    1,041 /loop  src/main.c:77  if (p->alive)
+ 6.      976 /loop  src/main.c:146  VDP_updateSprites(PARTICLE_COUNT, DMA_QUEUE);
+ 7.      775 /loop  src/main.c:87  p->y  += p->vy;
+ 8.      605 /loop  src/main.c:86  p->x  += p->vx;
+
+== Busiest loops ==
+loop 175 (frame 200): 95,153 busy cycles (74% of a frame), 1 frame(s)
+      17,844  src/main.c:62  particles[i].vx    = (dx * spd) / 64;, mostly __mulsi3 x48
+      17,624  src/main.c:63  particles[i].vy    = (dy * spd) / 64;, mostly __mulsi3 x48
+      13,278  src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+       7,862  src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 
+loop 1025 (frame 1050): 95,137 busy cycles (74% of a frame), 1 frame(s)
+      17,844  src/main.c:62  particles[i].vx    = (dx * spd) / 64;, mostly __mulsi3 x48
+      17,626  src/main.c:63  particles[i].vy    = (dy * spd) / 64;, mostly __mulsi3 x48
+      13,256  src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+       7,862  src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 
+loop 475 (frame 500): 95,085 busy cycles (74% of a frame), 1 frame(s)
+      17,840  src/main.c:62  particles[i].vx    = (dx * spd) / 64;, mostly __mulsi3 x48
+      17,626  src/main.c:63  particles[i].vy    = (dy * spd) / 64;, mostly __mulsi3 x48
+      13,256  src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+       7,862  src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 
+loop 575 (frame 600): 95,081 busy cycles (74% of a frame), 1 frame(s)
+      17,844  src/main.c:62  particles[i].vx    = (dx * spd) / 64;, mostly __mulsi3 x48
+      17,626  src/main.c:63  particles[i].vy    = (dy * spd) / 64;, mostly __mulsi3 x48
+      13,258  src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+       7,862  src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 
+loop 235 (frame 260): 95,077 busy cycles (74% of a frame), 1 frame(s)
+      17,842  src/main.c:62  particles[i].vx    = (dx * spd) / 64;, mostly __mulsi3 x48
+      17,624  src/main.c:63  particles[i].vy    = (dy * spd) / 64;, mostly __mulsi3 x48
+      13,254  src/main.c:58  s32 spd = 40 + (s32)(random() % 41);
+       7,862  src/main.c:43  u16 r = i % 12;             /* angle step within quadrant 

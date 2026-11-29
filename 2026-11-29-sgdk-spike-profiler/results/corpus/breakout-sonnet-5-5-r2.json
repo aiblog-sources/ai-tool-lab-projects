@@ -1,0 +1,14 @@
+{
+ "tag": "breakout-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 6494,
+ "p99": 12332,
+ "max": 24438,
+ "max_over_median": 3.76,
+ "top_avg": "src/main.c:443",
+ "top_spike": "src/main.c:191",
+ "top_spike_extra": 1831
+}

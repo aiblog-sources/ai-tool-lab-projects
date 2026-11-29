@@ -1,0 +1,48 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,035 (5% of a frame), p90 6,099, p99 7,623, max 13,145 (10%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      305        305          0     17% /   0%        src/main.c:72  VDP_drawText(buf, 13, 1);
+      305        305          0     17% /   0%        src/main.c:77  VDP_drawText(buf, 25, 1);
+      289        289          0     17% /   0%        src/main.c:74  VDP_drawText("-", 19, 1);
+      110        110          0     17% /   0%        src/main.c:76  uintToStr(scoreR % 100, buf, 2);
+      110        110          0     17% /   0%        src/main.c:71  uintToStr(scoreL % 100, buf, 2);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,428 /loop  src/main.c:273  SYS_doVBlankProcess();
+ 2.    1,415 /loop  src/main.c:212  VDP_updateSprites(3, DMA);
+ 3.      318 /loop  [no game line]:0  
+ 4.       99 /loop  src/main.c:206  VDP_setSprite(2,
+ 5.       94 /loop  src/main.c:192  VDP_setSprite(0,
+ 6.       76 /loop  src/main.c:136  ballY += ballVY;
+ 7.       73 /loop  src/main.c:135  ballX += ballVX;
+ 8.       64 /loop  src/main.c:199  VDP_setSprite(1,
+
+== Busiest loops ==
+loop 713 (frame 738): 13,145 busy cycles (10% of a frame), 1 frame(s)
+       3,476  src/main.c:273  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,830  src/main.c:72  VDP_drawText(buf, 13, 1);, mostly VDP_drawText x1
+       1,830  src/main.c:77  VDP_drawText(buf, 25, 1);, mostly VDP_drawText x1
+       1,736  src/main.c:74  VDP_drawText("-", 19, 1);, mostly VDP_drawText x1
+loop 215 (frame 240): 13,113 busy cycles (10% of a frame), 1 frame(s)
+       3,478  src/main.c:273  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,830  src/main.c:72  VDP_drawText(buf, 13, 1);, mostly VDP_drawText x1
+       1,830  src/main.c:77  VDP_drawText(buf, 25, 1);, mostly VDP_drawText x1
+       1,734  src/main.c:74  VDP_drawText("-", 19, 1);, mostly VDP_drawText x1
+loop 796 (frame 821): 13,067 busy cycles (10% of a frame), 1 frame(s)
+       3,414  src/main.c:273  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,828  src/main.c:72  VDP_drawText(buf, 13, 1);, mostly VDP_drawText x1
+       1,828  src/main.c:77  VDP_drawText(buf, 25, 1);, mostly VDP_drawText x1
+       1,736  src/main.c:74  VDP_drawText("-", 19, 1);, mostly VDP_drawText x1
+loop 381 (frame 406): 13,063 busy cycles (10% of a frame), 1 frame(s)
+       3,418  src/main.c:273  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,830  src/main.c:72  VDP_drawText(buf, 13, 1);, mostly VDP_drawText x1
+       1,830  src/main.c:77  VDP_drawText(buf, 25, 1);, mostly VDP_drawText x1
+       1,734  src/main.c:74  VDP_drawText("-", 19, 1);, mostly VDP_drawText x1
+loop 630 (frame 655): 13,063 busy cycles (10% of a frame), 1 frame(s)
+       3,418  src/main.c:273  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,830  src/main.c:72  VDP_drawText(buf, 13, 1);, mostly VDP_drawText x1
+       1,830  src/main.c:77  VDP_drawText(buf, 25, 1);, mostly VDP_drawText x1
+       1,734  src/main.c:74  VDP_drawText("-", 19, 1);, mostly VDP_drawText x1

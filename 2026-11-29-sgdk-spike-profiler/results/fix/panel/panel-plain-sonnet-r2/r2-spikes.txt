@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 46,169 (36% of a frame), p90 51,834, p99 74,480, max 75,116 (59%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    5,286      5,286          0     33% /   0%        src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+    1,432      1,432          0     33% /   0%        src/main.c:111  while (len--)
+    1,330      1,848        519    100% / 100%        src/main.c:38  __asm__ ("divu.w %1,%0" : "+d"(n) : "d"(d) : "cc");
+      575        686        111    100% /  18%        src/main.c:69  do { tmp[n++] = '0' + div10(&mag); } while (mag);
+      544        653        109    100% /  18%        src/main.c:73  while (n) *p++ = tmp[--n];
+      532     10,847     10,315    100% / 100%        src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+      413      6,859      6,446    100% / 100%        src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+      311        387         76    100% /  18%        src/main.c:65  {
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   10,341 /loop  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+ 2.    6,467 /loop  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+ 3.    5,145 /loop  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+ 4.    4,092 /loop  src/main.c:151  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 5.    3,463 /loop  src/main.c:240  SYS_doVBlankProcess();
+ 6.    2,566 /loop  src/main.c:153  score += (u32)d2 >> 12;
+ 7.    1,805 /loop  src/main.c:152  if (d2 < 256) { hits++; score += 10; }
+ 8.    1,799 /loop  src/main.c:144  put(o->x >> 3, o->y >> 3, ' ');
+
+== Busiest loops ==
+loop 1204 (frame 1231): 75,116 busy cycles (59% of a frame), 1 frame(s)
+      15,860  src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+      11,902  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+       7,684  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+       5,146  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+loop 964 (frame 991): 75,036 busy cycles (59% of a frame), 1 frame(s)
+      15,860  src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+      11,900  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+       7,690  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+       5,146  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+loop 904 (frame 931): 75,030 busy cycles (59% of a frame), 1 frame(s)
+      15,864  src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+      11,922  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+       7,682  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+       5,146  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+loop 664 (frame 691): 75,000 busy cycles (59% of a frame), 1 frame(s)
+      15,860  src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+      11,904  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+       7,680  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+       5,146  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+loop 724 (frame 751): 74,990 busy cycles (59% of a frame), 1 frame(s)
+      15,864  src/main.c:112  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +
+      11,924  src/main.c:97  VDP_CTRL = 0x40000000 | ((u32)(addr & 0x3FFF) << 16) | (ad
+       7,678  src/main.c:96  u16 addr = planeA + ((y * planeW + x) << 1);
+       5,146  src/main.c:104  VDP_DATA = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX +

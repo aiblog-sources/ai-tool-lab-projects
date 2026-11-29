@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 51,020 (40% of a frame), p90 51,080, p99 51,174, max 105,280 (82%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    7,010     30,284     23,274    100% / 100%        src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+      354      1,840      1,487    100% / 100%        src/main.c:29  *pw = tile;
+      250        250          0     17% /   0%        src/main.c:104  *pw = ((x + (H - 1) + phase) & 1) ? tHash : tPlus;
+      250        250          0     17% /   0%        src/main.c:99  *pw = ((x + 1 + phase) & 1) ? tHash : tPlus;
+      219        219          0     17% /   0%        src/main.c:115  for (; x < W - 1; x += 8)
+      191        191          0     17% /   0%        src/main.c:109  put_tile(0, y, ((y + phase) & 1) ? tHash : tPlus);
+      183        183          0     17% /   0%        src/main.c:110  put_tile(W - 1, y, ((W - 1 + y + phase) & 1) ? tHash : tPl
+      144        144          0     17% /   0%        src/main.c:107  for (y = 2; y < H - 1; y++)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   23,625 /loop  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+ 2.    4,090 /loop  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+ 3.    3,461 /loop  src/main.c:133  SYS_doVBlankProcess();
+ 4.    3,423 /loop  src/main.c:79  put_tile(o->x >> 3, o->y >> 3, TILE_OF(o->ch));
+ 5.    2,567 /loop  src/main.c:78  score += (u32) (d2 >> 12);
+ 6.    1,804 /loop  src/main.c:76  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,788 /loop  src/main.c:67  put_tile(o->x >> 3, o->y >> 3, blank);
+ 8.    1,629 /loop  src/main.c:69  o->y += o->vy;
+
+== Busiest loops ==
+loop 264 (frame 290): 105,280 busy cycles (82% of a frame), 1 frame(s)
+      65,336  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+       4,148  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+       3,602  src/main.c:29  *pw = tile;
+       3,450  src/main.c:133  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 744 (frame 770): 105,267 busy cycles (82% of a frame), 1 frame(s)
+      65,332  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+       4,110  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+       3,604  src/main.c:29  *pw = tile;
+       3,505  src/main.c:133  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 384 (frame 410): 105,266 busy cycles (82% of a frame), 1 frame(s)
+      65,334  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+       4,118  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+       3,598  src/main.c:29  *pw = tile;
+       3,452  src/main.c:133  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 504 (frame 530): 105,256 busy cycles (82% of a frame), 1 frame(s)
+      65,340  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+       4,096  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+       3,596  src/main.c:29  *pw = tile;
+       3,444  src/main.c:133  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 864 (frame 890): 105,252 busy cycles (82% of a frame), 1 frame(s)
+      65,336  src/main.c:28  *pl = VDP_WRITE_VRAM_ADDR((u32) VDP_getPlaneAddress(BG_A, 
+       4,106  src/main.c:75  d2 = (s32) dx * dx + (s32) dy * dy;
+       3,602  src/main.c:29  *pw = tile;
+       3,448  src/main.c:133  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1

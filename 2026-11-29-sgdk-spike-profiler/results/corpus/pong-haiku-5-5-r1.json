@@ -1,0 +1,14 @@
+{
+ "tag": "pong-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 6035,
+ "p99": 7623,
+ "max": 13145,
+ "max_over_median": 2.18,
+ "top_avg": "src/main.c:273",
+ "top_spike": "src/main.c:72",
+ "top_spike_extra": 305
+}

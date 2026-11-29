@@ -1,0 +1,14 @@
+{
+ "tag": "particles-sonnet-5-5-r2",
+ "loops": 1194,
+ "late": 5,
+ "dropped": 5,
+ "mode": "late",
+ "median": 9451,
+ "p99": 42575,
+ "max": 128698,
+ "max_over_median": 13.62,
+ "top_avg": "src/main.c:115",
+ "top_spike": "src/main.c:63",
+ "top_spike_extra": 29500
+}

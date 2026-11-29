@@ -1,0 +1,25 @@
+{
+ "tag": "panel-plain-sonnet-r2",
+ "scene": "panel",
+ "cond": "plain",
+ "model": "claude-sonnet-5-5",
+ "rep": 2,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1179,
+ "late": 20,
+ "dropped": 20,
+ "max_busy": 155728,
+ "median_busy": 52528,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0638,
+ "claude_wall_s": 44.3,
+ "output_tokens": 6208
+}

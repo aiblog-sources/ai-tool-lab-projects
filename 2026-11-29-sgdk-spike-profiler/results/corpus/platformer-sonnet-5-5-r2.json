@@ -1,0 +1,14 @@
+{
+ "tag": "platformer-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 9101,
+ "p99": 11615,
+ "max": 16574,
+ "max_over_median": 1.82,
+ "top_avg": "src/main.c:368",
+ "top_spike": "src/main.c:169",
+ "top_spike_extra": 403
+}

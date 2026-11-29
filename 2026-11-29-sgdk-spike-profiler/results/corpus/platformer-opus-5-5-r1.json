@@ -1,0 +1,14 @@
+{
+ "tag": "platformer-opus-5-5-r1",
+ "loops": 1193,
+ "late": 2,
+ "dropped": 6,
+ "mode": "late",
+ "median": 7415,
+ "p99": 21423,
+ "max": 469432,
+ "max_over_median": 63.31,
+ "top_avg": "src/main.c:460",
+ "top_spike": "src/main.c:199",
+ "top_spike_extra": 301661
+}

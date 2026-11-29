@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 7,337 (6% of a frame), p90 33,591, p99 34,005, max 39,757 (31%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    5,136      5,530        393    100% /   7%        src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;
+    5,136      5,529        393    100% /   7%        src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;
+    4,580      4,931        351    100% /   7%        src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));
+    2,316      2,489        173    100% /   7%        src/main.c:168  if (n >= res + bit)
+    1,220      1,308         88    100% /   7%        src/main.c:171  res = (res >> 1) + bit;
+    1,133      1,225         92    100% /   7%        src/main.c:164  while (bit > n) bit >>= 2;
+    1,022      1,098         76    100% /   7%        src/main.c:177  bit >>= 2;
+      936      1,006         70    100% /   7%        src/main.c:166  while (bit != 0)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,732 /loop  src/main.c:427  SYS_doVBlankProcess();
+ 2.    1,430 /loop  src/main.c:252  VDP_setSpriteFull(SPR_ENEMY0 + i, (ex[i] >> 8) + 128, (ey[
+ 3.    1,426 /loop  src/main.c:264  VDP_updateSprites(NUM_SPRITES, DMA_QUEUE);
+ 4.      650 /loop  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;
+ 5.      650 /loop  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;
+ 6.      580 /loop  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));
+ 7.      318 /loop  [no game line]:0  
+ 8.      289 /loop  src/main.c:168  if (n >= res + bit)
+
+== Busiest loops ==
+loop 63 (frame 89): 39,757 busy cycles (31% of a frame), 1 frame(s)
+       5,534  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,534  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       4,922  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       3,785  src/main.c:427  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 334 (frame 360): 39,447 busy cycles (31% of a frame), 1 frame(s)
+       5,522  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,522  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       4,924  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       3,733  src/main.c:427  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 336 (frame 362): 39,069 busy cycles (31% of a frame), 1 frame(s)
+       5,522  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,512  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       4,960  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       3,783  src/main.c:427  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 112 (frame 138): 38,924 busy cycles (30% of a frame), 1 frame(s)
+       5,530  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,518  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       4,984  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       3,785  src/main.c:427  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 47 (frame 73): 34,139 busy cycles (27% of a frame), 1 frame(s)
+       5,538  src/main.c:299  ey[i] += (dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,532  src/main.c:298  ex[i] += (dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       4,920  src/main.c:293  s32 dist = (s32)isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       3,785  src/main.c:427  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1

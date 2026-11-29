@@ -1,0 +1,43 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 1,740 (1% of a frame), p90 1,798, p99 1,798, max 1,798 (1%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.      623 /loop  src/main.c:279  VDP_updateSprites(1, CPU);
+ 2.      318 /loop  [no game line]:0  
+ 3.      152 /loop  src/main.c:122  if (x < 0 || y < 0 ||
+ 4.      105 /loop  src/main.c:277  VDP_setSprite(0, px, py, SPRITE_SIZE(2, 2),
+ 5.       87 /loop  src/main.c:238  u16 pressed = pad & ~prevPad;
+ 6.       46 /loop  src/main.c:164  if (blocked(px, py + step))
+ 7.       44 /loop  src/main.c:281  VDP_waitVSync();
+ 8.       42 /loop  src/main.c:128  x1 = (x + PLAYER_W - 1) / TILE_PX;
+
+== Busiest loops ==
+loop 34 (frame 62): 1,798 busy cycles (1% of a frame), 1 frame(s)
+         626  src/main.c:279  VDP_updateSprites(1, CPU);, mostly DMA_doCPUCopyDirect x1
+         318  [no game line]:0  
+         152  src/main.c:122  if (x < 0 || y < 0 ||
+         132  src/main.c:238  u16 pressed = pad & ~prevPad;
+loop 46 (frame 74): 1,798 busy cycles (1% of a frame), 1 frame(s)
+         626  src/main.c:279  VDP_updateSprites(1, CPU);, mostly DMA_doCPUCopyDirect x1
+         318  [no game line]:0  
+         152  src/main.c:122  if (x < 0 || y < 0 ||
+         132  src/main.c:238  u16 pressed = pad & ~prevPad;
+loop 50 (frame 78): 1,798 busy cycles (1% of a frame), 1 frame(s)
+         626  src/main.c:279  VDP_updateSprites(1, CPU);, mostly DMA_doCPUCopyDirect x1
+         318  [no game line]:0  
+         152  src/main.c:122  if (x < 0 || y < 0 ||
+         132  src/main.c:238  u16 pressed = pad & ~prevPad;
+loop 54 (frame 82): 1,798 busy cycles (1% of a frame), 1 frame(s)
+         626  src/main.c:279  VDP_updateSprites(1, CPU);, mostly DMA_doCPUCopyDirect x1
+         318  [no game line]:0  
+         152  src/main.c:122  if (x < 0 || y < 0 ||
+         132  src/main.c:238  u16 pressed = pad & ~prevPad;
+loop 58 (frame 86): 1,798 busy cycles (1% of a frame), 1 frame(s)
+         626  src/main.c:279  VDP_updateSprites(1, CPU);, mostly DMA_doCPUCopyDirect x1
+         318  [no game line]:0  
+         152  src/main.c:122  if (x < 0 || y < 0 ||
+         132  src/main.c:238  u16 pressed = pad & ~prevPad;

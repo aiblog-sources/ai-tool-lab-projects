@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 61,012 (48% of a frame), p90 61,366, p99 89,150, max 89,944 (70%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    4,398      4,398          0     67% /   0%        src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+    2,816      2,816          0     67% /   0%        src/main.c:104  u8 w = owner[cy][cx];
+    1,903      1,903          0     67% /   0%        src/main.c:108  owner[cy][cx] = NONE;
+    1,746      1,746          0     67% /   0%        src/main.c:107  put(cx, cy, obj[w].ch);
+    1,458      1,458          0     67% /   0%        src/main.c:94  s16 k = (y << 5) + (y << 3) + o->x;
+    1,315      1,315          0     67% /   0%        src/main.c:93  u8 *ow = &owner[o->y >> 3][o->x >> 3];
+    1,195      1,195          0     67% /   0%        src/main.c:103  u16 cx = o->x >> 3, cy = o->y >> 3;
+      958      7,515      6,558    100% / 100%        src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   25,620 /loop  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    6,606 /loop  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+ 3.    4,090 /loop  src/main.c:71  d2 = (s32)dx * dx + (s32)dy * dy;
+ 4.    3,471 /loop  src/main.c:128  SYS_doVBlankProcess();
+ 5.    3,202 /loop  src/main.c:73  score += d2 / 4096;
+ 6.    2,627 /loop  src/main.c:29  u8 *s = &shadow[y][x];
+ 7.    2,120 /loop  src/main.c:64  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,779 /loop  src/main.c:72  if (d2 < 256) { hits++; score += 10; }
+
+== Busiest loops ==
+loop 1211 (frame 1237): 89,944 busy cycles (70% of a frame), 1 frame(s)
+      26,894  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       8,026  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+       6,592  src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+       4,224  src/main.c:104  u8 w = owner[cy][cx];
+loop 1001 (frame 1027): 89,844 busy cycles (70% of a frame), 1 frame(s)
+      26,888  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       7,982  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+       6,562  src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+       4,218  src/main.c:104  u8 w = owner[cy][cx];
+loop 611 (frame 637): 89,506 busy cycles (70% of a frame), 1 frame(s)
+      26,544  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       7,992  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+       6,564  src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+       4,224  src/main.c:104  u8 w = owner[cy][cx];
+loop 1181 (frame 1207): 89,378 busy cycles (70% of a frame), 1 frame(s)
+      26,236  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       8,012  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+       6,590  src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+       4,222  src/main.c:104  u8 w = owner[cy][cx];
+loop 851 (frame 877): 89,358 busy cycles (70% of a frame), 1 frame(s)
+      26,236  src/main.c:32  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       8,022  src/main.c:30  if (*s == (u8)c) return;            /* cell already shows 
+       6,592  src/main.c:97  if (*ow == NONE || k >= key[*ow]) *ow = (u8)i;
+       4,224  src/main.c:104  u8 w = owner[cy][cx];

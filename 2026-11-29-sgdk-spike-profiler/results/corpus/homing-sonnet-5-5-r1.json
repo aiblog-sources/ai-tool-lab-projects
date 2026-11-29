@@ -1,0 +1,14 @@
+{
+ "tag": "homing-sonnet-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 7337,
+ "p99": 34005,
+ "max": 39757,
+ "max_over_median": 5.42,
+ "top_avg": "src/main.c:427",
+ "top_spike": "src/main.c:299",
+ "top_spike_extra": 5136
+}

@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 45,274 (35% of a frame), p90 45,344, p99 93,284, max 94,618 (74%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    3,098      3,098          0     23% /   0%        src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+    2,832      2,832          0     23% /   0%        src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+    1,232      1,232          0     23% /   0%        src/main.c:93  while (bit > v) bit >>= 2;
+    1,064      1,064          0     23% /   0%        src/main.c:109  s16 len = isqrt((u32)((s32)dx * dx + (s32)dy * dy));
+      806        806          0     23% /   0%        src/main.c:98  bit >>= 2;
+      771        771          0     23% /   0%        src/main.c:94  while (bit)
+      304        304          0     23% /   0%        src/main.c:111  obj[i].vx = div16((s32)dx * 4, len);
+      284        284          0     23% /   0%        src/main.c:106  for (i = 0; i < NOBJ; i++)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   10,311 /loop  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+ 2.    6,826 /loop  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);
+ 3.    5,146 /loop  src/main.c:36  *(vu16*)VDP_DATA_PORT = TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE
+ 4.    4,397 /loop  src/main.c:83  d2 = (s32)dx * dx + (s32)dy * dy;
+ 5.    3,460 /loop  src/main.c:131  SYS_doVBlankProcess();
+ 6.    2,561 /loop  src/main.c:85  score += (u32)d2 >> 12;
+ 7.    1,799 /loop  src/main.c:76  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,776 /loop  src/main.c:84  if (d2 < 256) { hits++; score += 10; }
+
+== Busiest loops ==
+loop 319 (frame 345): 94,618 busy cycles (74% of a frame), 1 frame(s)
+      14,046  src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+      12,110  src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+      10,312  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+       6,826  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);
+loop 1129 (frame 1155): 94,506 busy cycles (74% of a frame), 1 frame(s)
+      14,128  src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+      12,062  src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+      10,312  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+       6,826  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);
+loop 139 (frame 165): 94,306 busy cycles (74% of a frame), 1 frame(s)
+      13,806  src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+      12,036  src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+      10,312  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+       6,826  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);
+loop 229 (frame 255): 94,262 busy cycles (74% of a frame), 1 frame(s)
+      13,678  src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+      12,178  src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+      10,312  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+       6,826  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);
+loop 589 (frame 615): 94,254 busy cycles (74% of a frame), 1 frame(s)
+      13,820  src/main.c:96  if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; }
+      12,100  src/main.c:42  __asm__ ("divs.w %2,%0" : "=d"(n) : "0"(n), "d"(d) : "cc")
+      10,312  src/main.c:35  *(vu32*)VDP_CTRL_PORT = ((u32)(0x4000 | (addr & 0x3FFF)) <
+       6,826  src/main.c:34  u16 addr = planeBase + (y << planeRowShift) + (x << 1);

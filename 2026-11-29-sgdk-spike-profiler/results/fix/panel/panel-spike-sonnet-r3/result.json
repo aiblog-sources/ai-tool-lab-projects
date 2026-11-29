@@ -1,0 +1,25 @@
+{
+ "tag": "panel-spike-sonnet-r3",
+ "scene": "panel",
+ "cond": "spike",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1179,
+ "late": 20,
+ "dropped": 20,
+ "max_busy": 160067,
+ "median_busy": 52855,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0462,
+ "claude_wall_s": 31.4,
+ "output_tokens": 4429
+}

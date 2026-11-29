@@ -1,0 +1,14 @@
+{
+ "tag": "pong-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 6139,
+ "p99": 6376,
+ "max": 16013,
+ "max_over_median": 2.61,
+ "top_avg": "src/main.c:362",
+ "top_spike": "src/main.c:106",
+ "top_spike_extra": 289
+}

@@ -1,0 +1,14 @@
+{
+ "tag": "starfield-sonnet-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 14171,
+ "p99": 14241,
+ "max": 14266,
+ "max_over_median": 1.01,
+ "top_avg": "src/main.c:213",
+ "top_spike": "src/main.c:213",
+ "top_spike_extra": 46
+}

@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,193 loops; 2 late (took 2+ video frames), 6 dropped frames
+busy cycles per loop: median 7,415 (6% of a frame), p90 7,546, p99 21,423, max 469,432 (367%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 2 late loops minus the 1191 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+  301,661    301,661          0    100% /   0%        src/main.c:199  VDP_setTileMapXY(BG_A, attr, x, y);
+   23,599     23,599          0    100% /   0%        src/main.c:194  char c = level[y][x];
+   22,893     22,893          0    100% /   0%        src/main.c:182  if (c == 'o') coinsLeft++;
+   19,183     19,183          0    100% /   0%        src/main.c:196  if (c == '#')      attr = TILE_ATTR_FULL(PAL1, FALSE, FALS
+   18,993     18,993          0    100% /   0%        src/main.c:197  else if (c == 'o') attr = TILE_ATTR_FULL(PAL1, FALSE, FALS
+   18,305     18,305          0    100% /   0%        src/main.c:191  for (u16 x = 0; x < LVL_W; x++)
+   18,137     18,137          0    100% /   0%        src/main.c:178  for (u16 x = 0; x < LVL_W; x++)
+    9,134      9,134          0    100% /   0%        src/main.c:180  char c = levelSrc[y][x];
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,573 /loop  src/main.c:460  SYS_doVBlankProcess();
+ 2.    1,429 /loop  src/main.c:403  VDP_updateSprites(1, DMA_QUEUE);
+ 3.      506 /loop  src/main.c:199  VDP_setTileMapXY(BG_A, attr, x, y);
+ 4.      320 /loop  [no game line]:0  
+ 5.      295 /loop  src/main.c:333  if (level[ty][tx] == 'o')
+ 6.      134 /loop  src/main.c:209  return level[ty][tx] == '#';
+ 7.      127 /loop  src/main.c:330  for (s16 tx = tx0; tx <= tx1; tx++)
+ 8.       97 /loop  src/main.c:400  VDP_setSpriteFull(0, sx, sy, SPRITE_SIZE(2, 2),
+
+== Busiest loops ==
+loop 268 (frame 300): 469,432 busy cycles (367% of a frame), 4 frame(s)
+     301,644  src/main.c:199  VDP_setTileMapXY(BG_A, attr, x, y);
+      23,602  src/main.c:194  char c = level[y][x];
+      22,890  src/main.c:182  if (c == 'o') coinsLeft++;
+      19,198  src/main.c:196  if (c == '#')      attr = TILE_ATTR_FULL(PAL1, FALSE, FALS
+loop 41 (frame 70): 469,166 busy cycles (367% of a frame), 4 frame(s)
+     301,678  src/main.c:199  VDP_setTileMapXY(BG_A, attr, x, y);
+      23,596  src/main.c:194  char c = level[y][x];
+      22,896  src/main.c:182  if (c == 'o') coinsLeft++;
+      19,168  src/main.c:196  if (c == '#')      attr = TILE_ATTR_FULL(PAL1, FALSE, FALS
+loop 157 (frame 189): 21,504 busy cycles (17% of a frame), 1 frame(s)
+       5,190  src/main.c:218  sprintf(buf, "SCORE %05u", score);, mostly sprintf x1
+       3,622  src/main.c:460  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,180  src/main.c:220  sprintf(buf, "ROUND %u", round);, mostly sprintf x1
+       2,704  src/main.c:219  VDP_drawText(buf, 2, 1);, mostly VDP_drawText x1
+loop 309 (frame 344): 21,498 busy cycles (17% of a frame), 1 frame(s)
+       5,194  src/main.c:218  sprintf(buf, "SCORE %05u", score);, mostly sprintf x1
+       3,618  src/main.c:460  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,182  src/main.c:220  sprintf(buf, "ROUND %u", round);, mostly sprintf x1
+       2,700  src/main.c:219  VDP_drawText(buf, 2, 1);, mostly VDP_drawText x1
+loop 109 (frame 141): 21,497 busy cycles (17% of a frame), 1 frame(s)
+       5,194  src/main.c:218  sprintf(buf, "SCORE %05u", score);, mostly sprintf x1
+       3,617  src/main.c:460  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,182  src/main.c:220  sprintf(buf, "ROUND %u", round);, mostly sprintf x1
+       2,700  src/main.c:219  VDP_drawText(buf, 2, 1);, mostly VDP_drawText x1

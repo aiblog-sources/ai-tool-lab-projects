@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,179 loops; 20 late (took 2+ video frames), 20 dropped frames
+busy cycles per loop: median 52,855 (41% of a frame), p90 52,942, p99 158,327, max 160,067 (125%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 20 late loops minus the 1159 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   37,416     37,416          0    100% /   0%        src/main.c:142  VDP_drawText(line, 22, 2 + i);
+   20,146     20,146          0    100% /   0%        src/main.c:36  while (v >= pw) { v -= pw; d++; }
+   11,578     11,578          0    100% /   0%        src/main.c:37  if (started || d != '0' || k == 9)
+    7,735      7,735          0    100% /   0%        src/main.c:32  for (k = 0; k < 10; k++)
+    6,356      6,356          0    100% /   0%        src/main.c:47  for (k = 0; k < n; k++) *p++ = tmp[k];
+    4,644      4,644          0    100% /   0%        src/main.c:34  const u32 pw = pow10tab[k];
+    4,556      4,556          0    100% /   0%        src/main.c:130  VDP_drawText(line, 1, 0);
+    3,659      3,659          0    100% /   0%        src/main.c:39  tmp[n++] = d;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,211 /loop  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,064 /loop  src/main.c:111  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,461 /loop  src/main.c:159  SYS_doVBlankProcess();
+ 4.    2,560 /loop  src/main.c:113  score += (u32)(d2 >> 12);   /* d2 >= 0, same as d2 / 4096 
+ 5.    1,803 /loop  src/main.c:112  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,760 /loop  src/main.c:103  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,600 /loop  src/main.c:105  o->y += o->vy;
+ 8.    1,357 /loop  src/main.c:104  o->x += o->vx;
+
+== Busiest loops ==
+loop 1024 (frame 1067): 160,067 busy cycles (125% of a frame), 2 frame(s)
+      37,289  src/main.c:142  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,166  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      21,846  src/main.c:36  while (v >= pw) { v -= pw; d++; }
+      11,604  src/main.c:37  if (started || d != '0' || k == 9)
+loop 784 (frame 823): 159,885 busy cycles (125% of a frame), 2 frame(s)
+      37,416  src/main.c:142  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,194  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      21,368  src/main.c:36  while (v >= pw) { v -= pw; d++; }
+      11,509  src/main.c:37  if (started || d != '0' || k == 9)
+loop 604 (frame 640): 159,803 busy cycles (125% of a frame), 2 frame(s)
+      37,340  src/main.c:142  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,246  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      21,212  src/main.c:36  while (v >= pw) { v -= pw; d++; }
+      11,582  src/main.c:37  if (started || d != '0' || k == 9)
+loop 184 (frame 213): 159,788 busy cycles (125% of a frame), 2 frame(s)
+      37,523  src/main.c:142  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,236  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      21,054  src/main.c:36  while (v >= pw) { v -= pw; d++; }
+      11,554  src/main.c:37  if (started || d != '0' || k == 9)
+loop 1144 (frame 1189): 159,450 busy cycles (125% of a frame), 2 frame(s)
+      37,537  src/main.c:142  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,194  src/main.c:71  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      20,813  src/main.c:36  while (v >= pw) { v -= pw; d++; }
+      11,550  src/main.c:37  if (started || d != '0' || k == 9)

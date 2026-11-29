@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 5,255 (4% of a frame), p90 17,991, p99 18,681, max 19,056 (15%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    8,594      9,149        554    100% /   6%        src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+    1,194      1,271         77    100% /   6%        src/main.c:171  for (y = 0; y < MAP_H; y++)
+      923        983         60    100% /   6%        src/main.c:175  if (y < (u16) groundTop)
+      652        687         34    100% /   6%        src/main.c:179  else if ((((u16) column ^ (y * 5)) & 3) == 0)
+      254        267         13    100% /   6%        src/main.c:177  else if (y == (u16) groundTop)
+      169        178          8    100% /   6%        src/main.c:182  tile = TILE_DIRT_A;
+       94        100          6    100% /   6%        src/main.c:186  }
+       94         94          0     33% /   0%        src/main.c:152  slopeDir = (s16) (random() % 3) - 1;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,575 /loop  src/main.c:270  SYS_doVBlankProcess();
+ 2.      984 /loop  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+ 3.      949 /loop  src/main.c:268  VDP_updateSprites(1, DMA_QUEUE);
+ 4.      318 /loop  [no game line]:0  
+ 5.      156 /loop  src/main.c:263  VDP_setHorizontalScroll(BG_B, -(s16) (scrollX & 0xFFFF));
+ 6.      137 /loop  src/main.c:171  for (y = 0; y < MAP_H; y++)
+ 7.      106 /loop  src/main.c:175  if (y < (u16) groundTop)
+ 8.       77 /loop  src/main.c:266  VDP_setSpriteFull(0, px, py, SPRITE_SIZE(2, 2),
+
+== Busiest loops ==
+loop 563 (frame 595): 19,056 busy cycles (15% of a frame), 1 frame(s)
+       9,140  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+       3,634  src/main.c:270  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,258  src/main.c:171  for (y = 0; y < MAP_H; y++)
+         982  src/main.c:175  if (y < (u16) groundTop)
+loop 299 (frame 331): 18,909 busy cycles (15% of a frame), 1 frame(s)
+       9,146  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+       3,571  src/main.c:270  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,266  src/main.c:171  for (y = 0; y < MAP_H; y++)
+         980  src/main.c:175  if (y < (u16) groundTop)
+loop 227 (frame 259): 18,891 busy cycles (15% of a frame), 1 frame(s)
+       9,156  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+       3,573  src/main.c:270  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,274  src/main.c:171  for (y = 0; y < MAP_H; y++)
+         976  src/main.c:175  if (y < (u16) groundTop)
+loop 651 (frame 683): 18,857 busy cycles (15% of a frame), 1 frame(s)
+       9,148  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+       3,579  src/main.c:270  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,270  src/main.c:171  for (y = 0; y < MAP_H; y++)
+         976  src/main.c:175  if (y < (u16) groundTop)
+loop 779 (frame 811): 18,843 busy cycles (15% of a frame), 1 frame(s)
+       9,148  src/main.c:184  VDP_setTileMapXY(BG_B, TILE_ATTR_FULL(PAL0, FALSE, FALSE, 
+       3,565  src/main.c:270  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,270  src/main.c:171  for (y = 0; y < MAP_H; y++)
+         976  src/main.c:175  if (y < (u16) groundTop)

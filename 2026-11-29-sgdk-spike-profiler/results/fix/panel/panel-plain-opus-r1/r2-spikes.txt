@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 40,348 (32% of a frame), p90 41,310, p99 115,098, max 115,760 (90%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    6,432      6,432          0     33% /   0%        src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+    4,962      4,962          0     33% /   0%        src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+    2,892      2,892          0     33% /   0%        src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+    2,509      2,509          0     33% /   0%        src/main.c:78  while (n) *p++ = tmp[--n];
+    1,574      1,574          0     33% /   0%        src/main.c:51  static char *fmt_num(char *p, u32 v, u16 neg, u16 width)
+    1,232      1,232          0     33% /   0%        src/main.c:80  }
+    1,053      1,053          0     33% /   0%        src/main.c:76  while (width > len) { *p++ = ' '; width--; }
+      761        761          0     33% /   0%        src/main.c:90  while (*s) *p++ = *s++;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    7,025 /loop  src/main.c:27  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+ 2.    4,967 /loop  src/main.c:26  u16 addr = VDP_BG_A + ((x + (y << planeWidthSft)) << 1);
+ 3.    4,234 /loop  src/main.c:132  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 4.    3,463 /loop  src/main.c:184  SYS_doVBlankProcess();
+ 5.    2,927 /loop  src/main.c:28  *(vu16 *)VDP_DATA_PORT = fontBase + (u8)c;
+ 6.    2,563 /loop  src/main.c:134  score += (u32)d2 >> 12;
+ 7.    2,103 /loop  src/main.c:123  u16 ox = o->x >> 3, oy = o->y >> 3;
+ 8.    1,809 /loop  src/main.c:133  if (d2 < 256) { hits++; score += 10; }
+
+== Busiest loops ==
+loop 1204 (frame 1231): 115,760 busy cycles (90% of a frame), 1 frame(s)
+      19,626  src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+      14,886  src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+       8,810  src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+       7,640  src/main.c:78  while (n) *p++ = tmp[--n];
+loop 1084 (frame 1111): 115,674 busy cycles (90% of a frame), 1 frame(s)
+      19,492  src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+      14,886  src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+       8,746  src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+       7,586  src/main.c:78  while (n) *p++ = tmp[--n];
+loop 664 (frame 691): 115,636 busy cycles (90% of a frame), 1 frame(s)
+      19,698  src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+      14,886  src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+       8,870  src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+       7,666  src/main.c:78  while (n) *p++ = tmp[--n];
+loop 724 (frame 751): 115,608 busy cycles (90% of a frame), 1 frame(s)
+      20,014  src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+      14,886  src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+       8,998  src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+       7,752  src/main.c:78  while (n) *p++ = tmp[--n];
+loop 424 (frame 451): 115,486 busy cycles (90% of a frame), 1 frame(s)
+      18,930  src/main.c:45  __asm__ ("divu.w #10,%0" : "+d" (v));
+      14,886  src/main.c:38  while (*s) *data = fontBase + (u8)*s++;
+       8,494  src/main.c:71  tmp[n++] = '0' + (u16)(r >> 16);
+       7,390  src/main.c:78  while (n) *p++ = tmp[--n];

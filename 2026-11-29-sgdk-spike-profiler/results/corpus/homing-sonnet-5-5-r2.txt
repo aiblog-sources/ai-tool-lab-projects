@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,967 (5% of a frame), p90 16,231, p99 27,931, max 33,821 (26%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    5,408      5,703        295    100% /   5%        src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;
+    5,344      5,635        292    100% /   5%        src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;
+    1,997      2,110        113    100% /   5%        src/main.c:114  while (bit > n) bit >>= 2;
+    1,565      1,648         82    100% /   5%        src/main.c:117  if (n >= res + bit)
+      863        910         47    100% /   5%        src/main.c:230  d2 = (u32) ((s32) dx * dx + (s32) dy * dy);
+      831        874         43    100% /   5%        src/main.c:120  res = (res >> 1) + bit;
+      811        854         43    100% /   5%        src/main.c:115  while (bit)
+      692        729         37    100% /   5%        src/main.c:123  bit >>= 2;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,744 /loop  src/main.c:352  SYS_doVBlankProcess();
+ 2.    1,430 /loop  src/main.c:176  VDP_setSpriteFull(1 + i, (s16) (enemyX[i] >> 8), (s16) (en
+ 3.    1,012 /loop  src/main.c:186  VDP_updateSprites(NUM_SPRITES, DMA_QUEUE);
+ 4.      566 /loop  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;
+ 5.      559 /loop  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;
+ 6.      318 /loop  [no game line]:0  
+ 7.      213 /loop  src/main.c:114  while (bit > n) bit >>= 2;
+ 8.      182 /loop  src/main.c:170  VDP_setSpriteFull(0, (s16) (playerX >> 8), (s16) (playerY 
+
+== Busiest loops ==
+loop 104 (frame 130): 33,821 busy cycles (26% of a frame), 1 frame(s)
+       5,710  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,624  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       3,721  src/main.c:352  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,232  src/main.c:139  VDP_drawText(buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 114 (frame 140): 32,981 busy cycles (26% of a frame), 1 frame(s)
+       5,702  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,630  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       3,721  src/main.c:352  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,758  src/main.c:331  VDP_drawText("PRESS START", 14, 14);, mostly VDP_drawTextEx.constprop.0 x1
+loop 323 (frame 349): 32,926 busy cycles (26% of a frame), 1 frame(s)
+       5,696  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,626  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       3,721  src/main.c:352  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,762  src/main.c:331  VDP_drawText("PRESS START", 14, 14);, mostly VDP_drawTextEx.constprop.0 x1
+loop 278 (frame 304): 28,023 busy cycles (22% of a frame), 1 frame(s)
+       5,698  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,634  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       3,771  src/main.c:352  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,044  src/main.c:114  while (bit > n) bit >>= 2;
+loop 57 (frame 83): 27,999 busy cycles (22% of a frame), 1 frame(s)
+       5,702  src/main.c:238  enemyY[i] += ((s32) dy * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       5,642  src/main.c:237  enemyX[i] += ((s32) dx * ENEMY_SPEED) / dist;, mostly __divsi3 x8
+       3,721  src/main.c:352  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,042  src/main.c:114  while (bit > n) bit >>= 2;

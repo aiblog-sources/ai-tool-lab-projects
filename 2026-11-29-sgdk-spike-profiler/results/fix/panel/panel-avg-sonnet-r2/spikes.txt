@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,179 loops; 20 late (took 2+ video frames), 20 dropped frames
+busy cycles per loop: median 52,532 (41% of a frame), p90 52,602, p99 157,852, max 160,297 (125%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 20 late loops minus the 1159 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   37,541     37,541          0    100% /   0%        src/main.c:138  VDP_drawText(line, 22, 2 + i);
+   36,973     36,973          0    100% /   0%        src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+    6,662      6,662          0    100% /   0%        src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+    6,405      6,405          0    100% /   0%        src/main.c:55  while (n) *p++ = tmp[--n];
+    4,412      4,412          0    100% /   0%        src/main.c:125  VDP_drawText(line, 1, 0);
+    2,816      2,816          0    100% /   0%        src/main.c:43  *n = ((u32)qh << 16) | (u16)b;
+    1,920      1,920          0    100% /   0%        src/main.c:54  while (width > n) { *p++ = ' '; width--; }
+    1,697      1,697          0    100% /   0%        src/main.c:42  u32 b = hw_divu((a & 0xFFFF0000) | (v & 0xFFFF), 10); /* r
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   28,906 /loop  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,087 /loop  src/main.c:107  d2 = (s32)dx * dx + (s32)dy * dy;   /* muls.w x2 */
+ 3.    3,462 /loop  src/main.c:155  SYS_doVBlankProcess();
+ 4.    2,561 /loop  src/main.c:109  score += (u32)d2 >> 12;             /* d2 >= 0, == d2 / 40
+ 5.    1,780 /loop  src/main.c:108  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,763 /loop  src/main.c:100  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,603 /loop  src/main.c:102  o->y += o->vy;
+ 8.    1,352 /loop  src/main.c:101  o->x += o->vx;
+
+== Busiest loops ==
+loop 724 (frame 762): 160,297 busy cycles (125% of a frame), 2 frame(s)
+      38,352  src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      37,625  src/main.c:138  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      28,908  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       6,900  src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+loop 784 (frame 823): 159,815 busy cycles (125% of a frame), 2 frame(s)
+      37,974  src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      37,607  src/main.c:138  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      28,904  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       6,854  src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+loop 664 (frame 701): 159,330 busy cycles (124% of a frame), 2 frame(s)
+      37,796  src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      37,504  src/main.c:138  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      28,904  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       6,798  src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+loop 1204 (frame 1250): 159,075 busy cycles (124% of a frame), 2 frame(s)
+      37,581  src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      37,503  src/main.c:138  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      28,912  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       6,760  src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+loop 1084 (frame 1128): 158,643 busy cycles (124% of a frame), 2 frame(s)
+      37,542  src/main.c:138  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      37,322  src/main.c:32  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      28,898  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       6,720  src/main.c:52  do { tmp[n++] = '0' + divmod10(&v); } while (v);

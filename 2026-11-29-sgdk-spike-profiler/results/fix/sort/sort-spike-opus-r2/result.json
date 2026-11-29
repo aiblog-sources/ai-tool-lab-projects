@@ -1,0 +1,25 @@
+{
+ "tag": "sort-spike-opus-r2",
+ "scene": "sort",
+ "cond": "spike",
+ "model": "claude-opus-5-5",
+ "rep": 2,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 122632,
+ "median_busy": 51404,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0782,
+ "claude_wall_s": 36.8,
+ "output_tokens": 3717
+}

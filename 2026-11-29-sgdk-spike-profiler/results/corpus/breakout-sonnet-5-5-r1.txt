@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 5,272 (4% of a frame), p90 7,756, p99 7,845, max 23,150 (18%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      351        501        150    100% /  30%        src/main.c:225  if (px < 0 || py < 0) return FALSE;
+      227        227          0     10% /   0%        src/main.c:160  VDP_drawText(buf, 7, 0);
+      216        216          0     10% /   0%        src/main.c:158  VDP_drawText("SCORE", 1, 0);
+      215        215          0     10% /   0%        src/main.c:162  VDP_drawText("LIVES", 30, 0);
+      175        175          0      5% /   0%        src/main.c:196  if (msg) VDP_drawText(msg, x, 16);
+      174        174          0     10% /   0%        src/main.c:164  VDP_drawText(buf, 36, 0);
+      160        228         68    100% /  30%        src/main.c:227  ty = py >> 3;
+      160        228         68    100% /  30%        src/main.c:221  static bool hitBrickAt(s16 px, s16 py)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,581 /loop  src/main.c:400  SYS_doVBlankProcess();
+ 2.      950 /loop  src/main.c:338  VDP_updateSprites(2, DMA_QUEUE);
+ 3.      318 /loop  [no game line]:0  
+ 4.      168 /loop  src/main.c:225  if (px < 0 || py < 0) return FALSE;
+ 5.      106 /loop  src/main.c:336  VDP_setSpriteFull(1, ballX, ballY, SPRITE_SIZE(1, 1),
+ 6.       92 /loop  src/main.c:334  VDP_setSpriteFull(0, paddleX, PADDLE_Y, SPRITE_SIZE(4, 1),
+ 7.       76 /loop  src/main.c:227  ty = py >> 3;
+ 8.       76 /loop  src/main.c:241  }
+
+== Busiest loops ==
+loop 608 (frame 634): 23,150 busy cycles (18% of a frame), 1 frame(s)
+       3,870  src/main.c:196  if (msg) VDP_drawText(msg, x, 16);, mostly VDP_drawText x1
+       3,574  src/main.c:400  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,266  src/main.c:160  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,158  src/main.c:158  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+loop 368 (frame 394): 22,684 busy cycles (18% of a frame), 1 frame(s)
+       3,628  src/main.c:400  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,306  src/main.c:196  if (msg) VDP_drawText(msg, x, 16);, mostly VDP_drawText x1
+       2,268  src/main.c:160  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,156  src/main.c:158  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+loop 178 (frame 204): 22,626 busy cycles (18% of a frame), 1 frame(s)
+       3,570  src/main.c:400  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,306  src/main.c:196  if (msg) VDP_drawText(msg, x, 16);, mostly VDP_drawText x1
+       2,268  src/main.c:160  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,156  src/main.c:158  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+loop 105 (frame 131): 18,590 busy cycles (15% of a frame), 1 frame(s)
+       3,568  src/main.c:400  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,266  src/main.c:160  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,158  src/main.c:158  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+       2,156  src/main.c:162  VDP_drawText("LIVES", 30, 0);, mostly VDP_drawText x1
+loop 295 (frame 321): 18,132 busy cycles (14% of a frame), 1 frame(s)
+       3,568  src/main.c:400  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,266  src/main.c:160  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,158  src/main.c:158  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+       2,154  src/main.c:162  VDP_drawText("LIVES", 30, 0);, mostly VDP_drawText x1

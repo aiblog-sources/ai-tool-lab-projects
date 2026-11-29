@@ -1,0 +1,25 @@
+{
+ "tag": "wave-plain-opus-r2",
+ "scene": "wave",
+ "cond": "plain",
+ "model": "claude-opus-5-5",
+ "rep": 2,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 116658,
+ "median_busy": 56968,
+ "state": {
+  "200": 25172,
+  "500": 56645,
+  "800": 84225,
+  "1000": 103136
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.1221,
+ "claude_wall_s": 57.9,
+ "output_tokens": 5938
+}

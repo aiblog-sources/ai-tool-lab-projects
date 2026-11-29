@@ -1,0 +1,14 @@
+{
+ "tag": "particles-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 13961,
+ "p99": 23606,
+ "max": 95153,
+ "max_over_median": 6.82,
+ "top_avg": "src/main.c:147",
+ "top_spike": "src/main.c:87",
+ "top_spike_extra": 1947
+}

@@ -1,0 +1,25 @@
+{
+ "tag": "redraw-plain-sonnet-r3",
+ "scene": "redraw",
+ "cond": "plain",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1190,
+ "late": 9,
+ "dropped": 9,
+ "max_busy": 139960,
+ "median_busy": 52452,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0543,
+ "claude_wall_s": 39.6,
+ "output_tokens": 5263
+}

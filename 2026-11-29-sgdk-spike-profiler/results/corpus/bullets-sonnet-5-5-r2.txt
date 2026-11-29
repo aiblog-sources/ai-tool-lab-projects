@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 24,273 (19% of a frame), p90 26,873, p99 29,742, max 31,921 (25%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      491        520         29     70% /   6%        src/main.c:118  for (i = 0; i < MAX_BULLETS; i++)
+      464        512         48     72% /   7%        src/main.c:143  bullets[i].vx = (s16) (((s32) dx * BULLET_SPEED) / dist);
+      448      1,777      1,329    100% / 100%        src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+      442        488         46     72% /   7%        src/main.c:144  bullets[i].vy = (s16) (((s32) dy * BULLET_SPEED) / dist);
+      371      1,454      1,083    100% / 100%        src/main.c:227  b->y += b->vy;
+      336      1,321        985    100% / 100%        src/main.c:226  b->x += b->vx;
+      317      1,254        937    100% / 100%        src/main.c:268  sy = (s16) (bullets[i].y >> 8) + 0x80;
+      283      1,121        838    100% / 100%        src/main.c:267  sx = (s16) (bullets[i].x >> 8) + 0x80;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    4,372 /loop  src/main.c:285  SYS_doVBlankProcess();
+ 2.    3,119 /loop  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+ 3.    1,590 /loop  src/main.c:260  for (i = 0; i < MAX_BULLETS; i++)
+ 4.    1,352 /loop  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+ 5.    1,118 /loop  src/main.c:263  u8 link = (i == MAX_BULLETS - 1) ? 0 : (SPR_BULLET0 + i + 
+ 6.    1,102 /loop  src/main.c:227  b->y += b->vy;
+ 7.    1,002 /loop  src/main.c:226  b->x += b->vx;
+ 8.      992 /loop  src/main.c:219  for (i = 0; i < MAX_BULLETS; i++)
+
+== Busiest loops ==
+loop 993 (frame 1018): 31,921 busy cycles (25% of a frame), 1 frame(s)
+       4,411  src/main.c:285  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,214  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+       2,012  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+       1,640  src/main.c:227  b->y += b->vy;
+loop 973 (frame 998): 31,332 busy cycles (24% of a frame), 1 frame(s)
+       4,358  src/main.c:285  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,204  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+       1,934  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+       1,596  src/main.c:227  b->y += b->vy;
+loop 963 (frame 988): 30,770 busy cycles (24% of a frame), 1 frame(s)
+       4,358  src/main.c:285  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,196  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+       1,914  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+       1,572  src/main.c:260  for (i = 0; i < MAX_BULLETS; i++)
+loop 953 (frame 978): 30,738 busy cycles (24% of a frame), 1 frame(s)
+       4,356  src/main.c:285  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,198  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+       1,876  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+       1,570  src/main.c:260  for (i = 0; i < MAX_BULLETS; i++)
+loop 673 (frame 698): 30,550 busy cycles (24% of a frame), 1 frame(s)
+       4,358  src/main.c:285  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,190  src/main.c:271  VDP_setSpriteFull(SPR_BULLET0 + i, sx, sy,
+       1,868  src/main.c:231  if (bx < -8 || bx > 320 || by < -8 || by > 224)
+       1,572  src/main.c:260  for (i = 0; i < MAX_BULLETS; i++)

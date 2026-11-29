@@ -1,0 +1,25 @@
+{
+ "tag": "path-avg-sonnet-r1",
+ "scene": "path",
+ "cond": "avg",
+ "model": "claude-sonnet-5-5",
+ "rep": 1,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 75386,
+ "median_busy": 74158,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0469,
+ "claude_wall_s": 25.4,
+ "output_tokens": 3586
+}

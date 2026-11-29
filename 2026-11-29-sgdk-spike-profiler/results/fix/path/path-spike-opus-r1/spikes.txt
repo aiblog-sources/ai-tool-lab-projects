@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 52,473 (41% of a frame), p90 52,562, p99 119,480, max 119,732 (94%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   12,932     13,032        100    100% /   2%        src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+   12,028     12,117         89    100% /   2%        src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+    7,939      8,000         61    100% /   2%        src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+    7,319      7,375         56    100% /   2%        src/main.c:145  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+    4,134      4,166         32    100% /   2%        src/main.c:142  d = g[c] + 1;
+    2,647      2,671         24     38% /   0%        src/main.c:106  memcpy(dist, grid_tmpl, sizeof(dist));
+    2,570      2,590         20    100% /   2%        src/main.c:141  c = queue[head++];
+    2,408      2,427         19    100% /   2%        src/main.c:129  while (head < tail)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,081 /loop  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,086 /loop  src/main.c:92  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,461 /loop  src/main.c:179  SYS_doVBlankProcess();
+ 4.    2,561 /loop  src/main.c:94  score += (u32)d2 >> 12;   /* d2 >= 0, same as d2 / 4096 */
+ 5.    1,781 /loop  src/main.c:93  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,764 /loop  src/main.c:84  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,604 /loop  src/main.c:86  o->y += o->vy;
+ 8.    1,351 /loop  src/main.c:85  o->x += o->vx;
+
+== Busiest loops ==
+loop 1204 (frame 1230): 119,732 busy cycles (94% of a frame), 1 frame(s)
+      29,082  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      13,182  src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+      13,042  src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+       8,340  src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+loop 169 (frame 195): 119,644 busy cycles (93% of a frame), 1 frame(s)
+      29,082  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      13,182  src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+      13,042  src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+       8,340  src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+loop 439 (frame 465): 119,642 busy cycles (93% of a frame), 1 frame(s)
+      29,084  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      13,182  src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+      13,042  src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+       8,340  src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+loop 619 (frame 645): 119,610 busy cycles (93% of a frame), 1 frame(s)
+      29,082  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      13,182  src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+      13,042  src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+       8,340  src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+loop 214 (frame 240): 119,588 busy cycles (93% of a frame), 1 frame(s)
+      29,078  src/main.c:43  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      13,182  src/main.c:149  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+      13,042  src/main.c:151  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q
+       8,340  src/main.c:147  if (g[nc] == FREE) { g[nc] = d; if (nc == t) goto found; q

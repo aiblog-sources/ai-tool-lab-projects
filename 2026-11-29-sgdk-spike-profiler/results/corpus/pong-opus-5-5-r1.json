@@ -1,0 +1,14 @@
+{
+ "tag": "pong-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 6205,
+ "p99": 6375,
+ "max": 15011,
+ "max_over_median": 2.42,
+ "top_avg": "src/main.c:343",
+ "top_spike": "src/main.c:128",
+ "top_spike_extra": 465
+}

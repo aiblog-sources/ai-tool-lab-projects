@@ -1,0 +1,14 @@
+{
+ "tag": "bullets-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 15030,
+ "p99": 22934,
+ "max": 23394,
+ "max_over_median": 1.56,
+ "top_avg": "src/main.c:282",
+ "top_spike": "src/main.c:126",
+ "top_spike_extra": 3429
+}

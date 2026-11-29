@@ -1,0 +1,25 @@
+{
+ "tag": "wave-spike-opus-r1",
+ "scene": "wave",
+ "cond": "spike",
+ "model": "claude-opus-5-5",
+ "rep": 1,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 108800,
+ "median_busy": 53350,
+ "state": {
+  "200": 25172,
+  "500": 56645,
+  "800": 84225,
+  "1000": 103136
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.1072,
+ "claude_wall_s": 33.7,
+ "output_tokens": 3636
+}

@@ -1,0 +1,26 @@
+{
+ "tag": "panel-avg-sonnet-r3",
+ "scene": "panel",
+ "cond": "avg",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "round": 2,
+ "builds": true,
+ "build_rounds": 1,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 124486,
+ "median_busy": 45598,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 2,
+ "cost_usd": 0.1423,
+ "claude_wall_s": 76.9,
+ "output_tokens": 11317
+}

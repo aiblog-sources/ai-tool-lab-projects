@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 53,512 (42% of a frame), p90 53,578, p99 106,152, max 106,854 (83%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   12,457     12,457          0     33% /   0%        src/main.c:187  VDP_drawText(line, 22, 2 + i);
+    1,437      1,437          0     33% /   0%        src/main.c:174  VDP_drawText(line, 1, 0);
+    1,079      1,079          0     33% /   0%        src/main.c:76  p[0] = t[0]; p[1] = t[1]; p[2] = t[2]; p[3] = t[3]; p[4] =
+      424        424          0     33% /   0%        src/main.c:42  while (v >= pw) { v -= pw; d++; }
+      389        389          0     33% /   0%        src/main.c:75  const char *t = xtab[v];
+      310        310          0     33% /   0%        src/main.c:180  if (i < 10) { *p++ = ' '; *p++ = '0' + i; }
+      192        192          0     33% /   0%        src/main.c:36  while (k < 9 && v < pow10tab[k]) k++;
+      190        190          0     33% /   0%        src/main.c:176  for (i = 0; i < 12; i++)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,391 /loop  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,092 /loop  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,464 /loop  src/main.c:205  SYS_doVBlankProcess();
+ 4.    3,201 /loop  src/main.c:157  score += d2 / 4096;
+ 5.    1,774 /loop  src/main.c:156  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,762 /loop  src/main.c:146  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,600 /loop  src/main.c:148  o->y += o->vy;
+ 8.    1,285 /loop  src/main.c:150  if (o->y < 16 || o->y > H * 8 - 16) o->vy = -o->vy;
+
+== Busiest loops ==
+loop 1024 (frame 1052): 106,854 busy cycles (83% of a frame), 1 frame(s)
+      37,435  src/main.c:187  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,394  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,290  src/main.c:174  VDP_drawText(line, 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       4,066  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1084 (frame 1112): 106,804 busy cycles (83% of a frame), 1 frame(s)
+      37,324  src/main.c:187  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,392  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,294  src/main.c:174  VDP_drawText(line, 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       4,046  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 604 (frame 632): 106,771 busy cycles (83% of a frame), 1 frame(s)
+      37,405  src/main.c:187  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,388  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,300  src/main.c:174  VDP_drawText(line, 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       4,112  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1144 (frame 1172): 106,763 busy cycles (83% of a frame), 1 frame(s)
+      37,386  src/main.c:187  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,392  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,297  src/main.c:174  VDP_drawText(line, 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       4,050  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1204 (frame 1232): 106,631 busy cycles (83% of a frame), 1 frame(s)
+      37,328  src/main.c:187  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,384  src/main.c:114  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,301  src/main.c:174  VDP_drawText(line, 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       4,110  src/main.c:155  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;

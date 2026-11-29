@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 52,720 (41% of a frame), p90 52,832, p99 52,962, max 88,722 (69%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,967      2,967          0     17% /   0%        src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+      522        522          0     17% /   0%        src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + (W - 1) * 2));
+      483        483          0     17% /   0%        src/main.c:105  *ctrl = VDP_WRITE_VRAM_ADDR((u32) row);
+      254        254          0     17% /   0%        src/main.c:111  for (; x < W - 1; x += 8)
+      250        250          0     17% /   0%        src/main.c:92  *data = ((x + y + phase) & 1) ? tHash : tPlus;
+      250        250          0     17% /   0%        src/main.c:98  *data = ((x + y + phase) & 1) ? tHash : tPlus;
+      212        212          0     17% /   0%        src/main.c:106  *data = ((0 + y + phase) & 1) ? tHash : tPlus;
+      211        211          0     17% /   0%        src/main.c:114  *data = tDot;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,202 /loop  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,052 /loop  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,461 /loop  src/main.c:137  SYS_doVBlankProcess();
+ 4.    2,560 /loop  src/main.c:65  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+ 5.    1,814 /loop  src/main.c:64  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,760 /loop  src/main.c:55  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,600 /loop  src/main.c:57  o->y += o->vy;
+ 8.    1,359 /loop  src/main.c:56  o->x += o->vx;
+
+== Busiest loops ==
+loop 504 (frame 530): 88,722 busy cycles (69% of a frame), 1 frame(s)
+      29,244  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      17,792  src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+       4,098  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,500  src/main.c:137  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 864 (frame 890): 88,666 busy cycles (69% of a frame), 1 frame(s)
+      29,212  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      17,808  src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+       4,076  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,506  src/main.c:137  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 984 (frame 1010): 88,642 busy cycles (69% of a frame), 1 frame(s)
+      29,240  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      17,792  src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+       4,072  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,500  src/main.c:137  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 384 (frame 410): 88,616 busy cycles (69% of a frame), 1 frame(s)
+      29,180  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      17,808  src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+       4,056  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,500  src/main.c:137  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 744 (frame 770): 88,614 busy cycles (69% of a frame), 1 frame(s)
+      29,232  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      17,792  src/main.c:113  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (row + x * 2));
+       4,102  src/main.c:63  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,448  src/main.c:137  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1

@@ -1,0 +1,44 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,917 (5% of a frame), p90 7,167, p99 7,277, max 12,153 (9%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      118        331        213    100% / 100%        src/main.c:141  return level[ty][tx] != 0;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,567 /loop  src/main.c:333  SYS_doVBlankProcess();
+ 2.      908 /loop  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);
+ 3.      331 /loop  src/main.c:267  if (!coinTaken[i] && coinTx[i] == cx && coinTy[i] == cy)
+ 4.      318 /loop  [no game line]:0  
+ 5.      219 /loop  src/main.c:141  return level[ty][tx] != 0;
+ 6.      129 /loop  src/main.c:153  return solidAt(x + HB_LEFT, y) || solidAt(x + 7, y) || sol
+ 7.      114 /loop  src/main.c:152  {
+ 8.      106 /loop  src/main.c:328  VDP_setSpriteFull(0, px, py, SPRITE_SIZE(2, 2),
+
+== Busiest loops ==
+loop 501 (frame 530): 12,153 busy cycles (9% of a frame), 1 frame(s)
+       3,549  src/main.c:333  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,934  src/main.c:166  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+       1,930  src/main.c:167  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+         908  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);, mostly DMA_queueDmaFast x1
+loop 173 (frame 202): 7,354 busy cycles (6% of a frame), 1 frame(s)
+       3,602  src/main.c:333  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         908  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);, mostly DMA_queueDmaFast x1
+         346  src/main.c:267  if (!coinTaken[i] && coinTx[i] == cx && coinTy[i] == cy)
+         326  src/main.c:141  return level[ty][tx] != 0;
+loop 93 (frame 122): 7,351 busy cycles (6% of a frame), 1 frame(s)
+       3,599  src/main.c:333  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         908  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);, mostly DMA_queueDmaFast x1
+         346  src/main.c:267  if (!coinTaken[i] && coinTx[i] == cx && coinTy[i] == cy)
+         326  src/main.c:141  return level[ty][tx] != 0;
+loop 94 (frame 123): 7,307 busy cycles (6% of a frame), 1 frame(s)
+       3,555  src/main.c:333  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         908  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);, mostly DMA_queueDmaFast x1
+         346  src/main.c:267  if (!coinTaken[i] && coinTx[i] == cx && coinTy[i] == cy)
+         326  src/main.c:141  return level[ty][tx] != 0;
+loop 95 (frame 124): 7,301 busy cycles (6% of a frame), 1 frame(s)
+       3,549  src/main.c:333  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         908  src/main.c:331  VDP_updateSprites(1, DMA_QUEUE);, mostly DMA_queueDmaFast x1
+         346  src/main.c:267  if (!coinTaken[i] && coinTx[i] == cx && coinTy[i] == cy)
+         326  src/main.c:141  return level[ty][tx] != 0;

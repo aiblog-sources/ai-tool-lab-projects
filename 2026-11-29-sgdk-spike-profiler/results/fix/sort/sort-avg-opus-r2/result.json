@@ -1,0 +1,25 @@
+{
+ "tag": "sort-avg-opus-r2",
+ "scene": "sort",
+ "cond": "avg",
+ "model": "claude-opus-5-5",
+ "rep": 2,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1190,
+ "late": 9,
+ "dropped": 9,
+ "max_busy": 132917,
+ "median_busy": 52442,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0608,
+ "claude_wall_s": 27.5,
+ "output_tokens": 2867
+}

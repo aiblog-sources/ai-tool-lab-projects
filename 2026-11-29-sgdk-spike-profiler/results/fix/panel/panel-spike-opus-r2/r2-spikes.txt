@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,179 loops; 20 late (took 2+ video frames), 20 dropped frames
+busy cycles per loop: median 51,637 (40% of a frame), p90 51,702, p99 156,134, max 157,813 (123%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 20 late loops minus the 1159 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   37,077     37,077          0    100% /   0%        src/main.c:146  VDP_drawText(line, 22, 2 + i);
+   19,092     19,092          0    100% /   0%        src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+   11,744     11,744          0    100% /   0%        src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];
+    6,379      6,379          0    100% /   0%        src/main.c:49  tmp[n++] = '0' + (char)(a >> 16);
+    5,053      5,053          0    100% /   0%        src/main.c:27  static u16 fmt_num(char *dst, u32 v, u16 width, u16 neg)
+    4,302      4,302          0    100% /   0%        src/main.c:133  VDP_drawText(line, 1, 0);
+    3,967      3,967          0    100% /   0%        src/main.c:58  }
+    3,106      3,106          0    100% /   0%        src/main.c:54  while (total < width) { dst[len++] = ' '; width--; }
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,050 /loop  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,386 /loop  src/main.c:115  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,464 /loop  src/main.c:163  SYS_doVBlankProcess();
+ 4.    2,560 /loop  src/main.c:117  score += (u32)d2 >> 12;   /* d2 >= 0, same as d2 / 4096 */
+ 5.    1,801 /loop  src/main.c:116  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,786 /loop  src/main.c:107  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,625 /loop  src/main.c:109  o->y += o->vy;
+ 8.    1,307 /loop  src/main.c:108  o->x += o->vx;
+
+== Busiest loops ==
+loop 724 (frame 762): 157,813 busy cycles (123% of a frame), 2 frame(s)
+      37,265  src/main.c:146  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,054  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      19,854  src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+      12,200  src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];
+loop 784 (frame 823): 157,395 busy cycles (123% of a frame), 2 frame(s)
+      37,060  src/main.c:146  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,060  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      19,678  src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+      12,106  src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];
+loop 1204 (frame 1250): 157,252 busy cycles (123% of a frame), 2 frame(s)
+      37,184  src/main.c:146  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,054  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      19,468  src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+      11,920  src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];
+loop 664 (frame 701): 157,126 busy cycles (123% of a frame), 2 frame(s)
+      37,002  src/main.c:146  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,050  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      19,595  src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+      12,016  src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];
+loop 1084 (frame 1128): 156,882 busy cycles (123% of a frame), 2 frame(s)
+      37,132  src/main.c:146  VDP_drawText(line, 22, 2 + i);, mostly VDP_drawTextEx.constprop.0 x12
+      29,046  src/main.c:74  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      19,415  src/main.c:21  __asm__ ("divu.w %1,%0" : "+d" (n) : "d" (d) : "cc");
+      11,830  src/main.c:56  for (k = n; k > 0; k--) dst[len++] = tmp[k - 1];

@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 3,764 (3% of a frame), p90 4,060, p99 5,718, max 28,784 (22%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,170      3,306      1,137    100% /  33%        src/main.c:234  SYS_doVBlankProcess();
+      449        449          0     67% /   0%        src/main.c:48  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL1, FALSE, FALSE, 
+      341        341          0      3% /   0%        src/main.c:134  VDP_clearPlane(BG_A, TRUE);
+      199        199          0     63% /   0%        src/main.c:53  VDP_setTileMapXY(BG_A, 0, x, y);
+      142        142          0      3% /   0%        src/main.c:67  VDP_drawText(buf, x, 0);
+      125        125          0     63% /   0%        src/main.c:194  for (n = snakeLen - 1; n > 0; n--)
+       92         92          0      3% /   0%        src/main.c:305  VDP_drawText("PRESS START", 13, 14);
+       86         86          0      3% /   0%        src/main.c:303  VDP_drawText("GAME OVER", 15, 12);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    2,164 /loop  src/main.c:252  SYS_doVBlankProcess();
+ 2.    1,245 /loop  src/main.c:234  SYS_doVBlankProcess();
+ 3.      317 /loop  [no game line]:0  
+ 4.       39 /loop  src/main.c:98  u16 q = snakeLen / 3;
+ 5.       22 /loop  src/main.c:48  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL1, FALSE, FALSE, 
+ 6.       18 /loop  src/main.c:225  if (++moveTimer >= moveInterval())
+ 7.       17 /loop  src/main.c:134  VDP_clearPlane(BG_A, TRUE);
+ 8.       13 /loop  src/main.c:91  if (want != (dir ^ 1))
+
+== Busiest loops ==
+loop 45 (frame 70): 28,784 busy cycles (22% of a frame), 1 frame(s)
+      10,236  src/main.c:134  VDP_clearPlane(BG_A, TRUE);
+       4,264  src/main.c:67  VDP_drawText(buf, x, 0);, mostly VDP_drawTextEx.constprop.0 x2
+       3,562  src/main.c:252  SYS_doVBlankProcess();
+       2,296  src/main.c:75  VDP_drawText("LENGTH", 15, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 275 (frame 300): 28,562 busy cycles (22% of a frame), 1 frame(s)
+      10,234  src/main.c:134  VDP_clearPlane(BG_A, TRUE);
+       4,264  src/main.c:67  VDP_drawText(buf, x, 0);, mostly VDP_drawTextEx.constprop.0 x2
+       3,312  src/main.c:252  SYS_doVBlankProcess();
+       2,294  src/main.c:75  VDP_drawText("LENGTH", 15, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 264 (frame 289): 9,692 busy cycles (8% of a frame), 1 frame(s)
+       3,352  src/main.c:234  SYS_doVBlankProcess();
+       2,756  src/main.c:305  VDP_drawText("PRESS START", 13, 14);, mostly VDP_drawTextEx.constprop.0 x1
+       2,578  src/main.c:303  VDP_drawText("GAME OVER", 15, 12);, mostly VDP_drawTextEx.constprop.0 x1
+         316  [no game line]:0  
+loop 494 (frame 519): 9,614 busy cycles (8% of a frame), 1 frame(s)
+       3,296  src/main.c:234  SYS_doVBlankProcess();
+       2,754  src/main.c:305  VDP_drawText("PRESS START", 13, 14);, mostly VDP_drawTextEx.constprop.0 x1
+       2,576  src/main.c:303  VDP_drawText("GAME OVER", 15, 12);, mostly VDP_drawTextEx.constprop.0 x1
+         318  [no game line]:0  
+loop 110 (frame 135): 5,766 busy cycles (5% of a frame), 1 frame(s)
+       3,452  src/main.c:234  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         646  src/main.c:48  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL1, FALSE, FALSE, 
+         316  [no game line]:0  
+         314  src/main.c:53  VDP_setTileMapXY(BG_A, 0, x, y);
