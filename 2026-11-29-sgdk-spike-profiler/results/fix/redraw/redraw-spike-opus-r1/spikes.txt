@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 74,324 (58% of a frame), p90 74,972, p99 75,500, max 105,928 (83%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,034      2,034          0     17% /   0%        src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+    1,088     26,273     25,185    100% / 100%        src/main.c:61  d2 = dx * dx + dy * dy;
+      481        481          0     17% /   0%        src/main.c:103  *ctrl = VDP_WRITE_VRAM_ADDR((u32) row);
+      461        461          0     17% /   0%        src/main.c:108  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      340        340          0     17% /   0%        src/main.c:116  addr = row + x * 2;
+      250        250          0     17% /   0%        src/main.c:96  *data = ((x + (H - 1) + p) & 1) ? tHash : tPlus;
+      250        250          0     17% /   0%        src/main.c:90  *data = ((x + 1 + p) & 1) ? tHash : tPlus;
+      216        216          0     17% /   0%        src/main.c:118  *data = tDot;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   25,239 /loop  src/main.c:61  d2 = dx * dx + dy * dy;
+ 2.   20,035 /loop  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 3.   10,073 /loop  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);
+ 4.    3,462 /loop  src/main.c:136  SYS_doVBlankProcess();
+ 5.    2,636 /loop  src/main.c:63  score += d2 / 4096;
+ 6.    1,776 /loop  src/main.c:62  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,761 /loop  src/main.c:54  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,602 /loop  src/main.c:56  o->y += o->vy;
+
+== Busiest loops ==
+loop 624 (frame 650): 105,928 busy cycles (83% of a frame), 1 frame(s)
+      26,098  src/main.c:61  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      20,030  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      12,216  src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      10,080  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);
+loop 144 (frame 170): 105,892 busy cycles (83% of a frame), 1 frame(s)
+      26,004  src/main.c:61  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      20,042  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      12,206  src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      10,062  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);
+loop 384 (frame 410): 105,806 busy cycles (83% of a frame), 1 frame(s)
+      25,964  src/main.c:61  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      20,034  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      12,216  src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      10,072  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);
+loop 1104 (frame 1130): 105,736 busy cycles (83% of a frame), 1 frame(s)
+      25,906  src/main.c:61  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      20,032  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      12,216  src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      10,078  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);
+loop 504 (frame 530): 105,340 busy cycles (82% of a frame), 1 frame(s)
+      25,486  src/main.c:61  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      20,038  src/main.c:23  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      12,206  src/main.c:117  *ctrl = VDP_WRITE_VRAM_ADDR((u32) addr);
+      10,070  src/main.c:64  put(o->x >> 3, o->y >> 3, o->ch);

@@ -1,0 +1,14 @@
+{
+ "tag": "bullets-sonnet-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 15206,
+ "p99": 19586,
+ "max": 20833,
+ "max_over_median": 1.37,
+ "top_avg": "src/main.c:247",
+ "top_spike": "src/main.c:128",
+ "top_spike_extra": 569
+}

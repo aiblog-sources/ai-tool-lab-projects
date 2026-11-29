@@ -1,0 +1,14 @@
+{
+ "tag": "hud-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 24334,
+ "p99": 24434,
+ "max": 24468,
+ "max_over_median": 1.01,
+ "top_avg": "src/main.c:57",
+ "top_spike": "src/main.c:178",
+ "top_spike_extra": 47
+}

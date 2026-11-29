@@ -1,0 +1,14 @@
+{
+ "tag": "hud-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 3996,
+ "p99": 10572,
+ "max": 13980,
+ "max_over_median": 3.5,
+ "top_avg": "src/main.c:279",
+ "top_spike": "src/main.c:132",
+ "top_spike_extra": 1981
+}

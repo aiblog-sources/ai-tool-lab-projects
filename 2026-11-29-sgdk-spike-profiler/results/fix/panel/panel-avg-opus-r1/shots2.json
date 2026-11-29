@@ -1,0 +1,18 @@
+{
+ "tag": "panel-avg-opus-r1",
+ "round": 2,
+ "pixel_diff": {
+  "200": 0.0017,
+  "500": 0.0013,
+  "800": 0.0019,
+  "1000": 0.0021
+ },
+ "vram_diff_bytes": {
+  "200": 152,
+  "500": 159,
+  "800": 157,
+  "1000": 92
+ },
+ "identical": false,
+ "vram_kind": "priority bit only"
+}

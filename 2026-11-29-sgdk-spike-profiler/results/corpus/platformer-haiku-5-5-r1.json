@@ -1,0 +1,14 @@
+{
+ "tag": "platformer-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 1740,
+ "p99": 1798,
+ "max": 1798,
+ "max_over_median": 1.03,
+ "top_avg": "src/main.c:279",
+ "top_spike": "src/main.c:238",
+ "top_spike_extra": 47
+}

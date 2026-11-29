@@ -1,0 +1,14 @@
+{
+ "tag": "scroller-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 5149,
+ "p99": 14777,
+ "max": 15356,
+ "max_over_median": 2.98,
+ "top_avg": "src/main.c:202",
+ "top_spike": "src/main.c:138",
+ "top_spike_extra": 6875
+}

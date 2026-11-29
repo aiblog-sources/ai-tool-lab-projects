@@ -1,0 +1,46 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,139 (5% of a frame), p90 6,311, p99 6,376, max 16,013 (13%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      289        289          0     17% /   0%        src/main.c:106  VDP_drawText(buf, 11, 1);
+      289        289          0     17% /   0%        src/main.c:108  VDP_drawText(buf, 32, 1);
+       67         67          0     17% /   0%        src/main.c:105  intToStr(scoreL, buf, 1);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,610 /loop  src/main.c:362  SYS_doVBlankProcess();
+ 2.    1,429 /loop  src/main.c:282  VDP_updateSprites(3, DMA_QUEUE);
+ 3.      318 /loop  [no game line]:0  
+ 4.      104 /loop  src/main.c:279  VDP_setSpriteFull(2, (bx >> 16) + 128, (by >> 16) + 128,
+ 5.       95 /loop  src/main.c:275  VDP_setSpriteFull(0, LP_X + 128, leftY + 128,
+ 6.       89 /loop  src/main.c:277  VDP_setSpriteFull(1, RP_X + 128, rightY + 128,
+ 7.       69 /loop  src/main.c:91  if (v > hi) return hi;
+ 8.       55 /loop  src/main.c:166  if (vx > 0 && serveTimer == 0)
+
+== Busiest loops ==
+loop 1178 (frame 1204): 16,013 busy cycles (13% of a frame), 1 frame(s)
+       3,597  src/main.c:362  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,722  src/main.c:189  VDP_drawText(line2, 14, 14);, mostly VDP_drawText x1
+       2,532  src/main.c:188  VDP_drawText(line1, 14, 11);, mostly VDP_drawText x1
+       1,736  src/main.c:106  VDP_drawText(buf, 11, 1);, mostly VDP_drawText x1
+loop 44 (frame 70): 14,385 busy cycles (11% of a frame), 1 frame(s)
+       3,651  src/main.c:362  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,386  src/main.c:194  VDP_clearTextArea(10, 10, 22, 6);
+       1,734  src/main.c:106  VDP_drawText(buf, 11, 1);, mostly VDP_drawText x1
+       1,734  src/main.c:108  VDP_drawText(buf, 32, 1);, mostly VDP_drawText x1
+loop 296 (frame 322): 11,195 busy cycles (9% of a frame), 1 frame(s)
+       3,651  src/main.c:362  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,736  src/main.c:106  VDP_drawText(buf, 11, 1);, mostly VDP_drawText x1
+       1,736  src/main.c:108  VDP_drawText(buf, 32, 1);, mostly VDP_drawText x1
+       1,430  src/main.c:282  VDP_updateSprites(3, DMA_QUEUE);, mostly DMA_transfer.isra.0 x1
+loop 926 (frame 952): 11,195 busy cycles (9% of a frame), 1 frame(s)
+       3,651  src/main.c:362  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,736  src/main.c:106  VDP_drawText(buf, 11, 1);, mostly VDP_drawText x1
+       1,736  src/main.c:108  VDP_drawText(buf, 32, 1);, mostly VDP_drawText x1
+       1,430  src/main.c:282  VDP_updateSprites(3, DMA_QUEUE);, mostly DMA_transfer.isra.0 x1
+loop 422 (frame 448): 11,161 busy cycles (9% of a frame), 1 frame(s)
+       3,647  src/main.c:362  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,736  src/main.c:106  VDP_drawText(buf, 11, 1);, mostly VDP_drawText x1
+       1,736  src/main.c:108  VDP_drawText(buf, 32, 1);, mostly VDP_drawText x1
+       1,426  src/main.c:282  VDP_updateSprites(3, DMA_QUEUE);, mostly DMA_transfer.isra.0 x1

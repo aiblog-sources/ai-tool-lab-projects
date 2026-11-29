@@ -1,0 +1,14 @@
+{
+ "tag": "particles-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 10445,
+ "p99": 33795,
+ "max": 98739,
+ "max_over_median": 9.45,
+ "top_avg": "src/main.c:233",
+ "top_spike": "src/main.c:156",
+ "top_spike_extra": 4218
+}

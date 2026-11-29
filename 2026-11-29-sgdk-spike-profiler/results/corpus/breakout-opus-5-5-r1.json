@@ -1,0 +1,14 @@
+{
+ "tag": "breakout-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 5758,
+ "p99": 8628,
+ "max": 30642,
+ "max_over_median": 5.32,
+ "top_avg": "src/main.c:631",
+ "top_spike": "src/main.c:448",
+ "top_spike_extra": 366
+}

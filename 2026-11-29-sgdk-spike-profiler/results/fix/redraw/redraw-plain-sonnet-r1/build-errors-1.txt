@@ -1,0 +1,15 @@
+[01m[Ksrc/main.c:26:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_CTRL_PORT instead.
+[01m[Ksrc/main.c:26:38:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:27:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_DATA_PORT instead.
+[01m[Ksrc/main.c:27:38:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:28:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:28:69:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:87:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_CTRL_PORT instead.
+[01m[Ksrc/main.c:87:38:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:88:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_DATA_PORT instead.
+[01m[Ksrc/main.c:88:38:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:97:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:97:69:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:102:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:102:73:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+make: *** [/sgdk/makefile.gen:213: out/src/main.o] Error 1

@@ -1,0 +1,25 @@
+{
+ "tag": "wave-spike-sonnet-r1",
+ "scene": "wave",
+ "cond": "spike",
+ "model": "claude-sonnet-5-5",
+ "rep": 1,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 101486,
+ "median_busy": 52424,
+ "state": {
+  "200": 25172,
+  "500": 56645,
+  "800": 84225,
+  "1000": 103136
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0549,
+ "claude_wall_s": 26.9,
+ "output_tokens": 3767
+}

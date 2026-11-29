@@ -1,0 +1,44 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 18,225 (14% of a frame), p90 18,547, p99 18,886, max 19,229 (15%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      381        434         52    100% /  20%        src/main.c:152  return (u16)(((u32)random() * (u32)range) >> 16);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    4,801 /loop  src/main.c:278  SYS_doVBlankProcess();
+ 2.    4,172 /loop  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+ 3.    2,868 /loop  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+ 4.    2,092 /loop  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)
+ 5.    1,689 /loop  src/main.c:231  if (x < FP(-8))
+ 6.    1,024 /loop  src/main.c:237  *px    = x;
+ 7.      953 /loop  src/main.c:276  VDP_updateSprites(NUM_SPRITES, DMA_QUEUE);
+ 8.      318 /loop  [no game line]:0  
+
+== Busiest loops ==
+loop 289 (frame 315): 19,229 busy cycles (15% of a frame), 1 frame(s)
+       4,841  src/main.c:278  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,170  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+       2,866  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+       2,148  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)
+loop 553 (frame 579): 19,161 busy cycles (15% of a frame), 1 frame(s)
+       4,785  src/main.c:278  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,170  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+       2,868  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+       2,148  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)
+loop 561 (frame 587): 19,161 busy cycles (15% of a frame), 1 frame(s)
+       4,785  src/main.c:278  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,170  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+       2,866  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+       2,150  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)
+loop 61 (frame 87): 19,139 busy cycles (15% of a frame), 1 frame(s)
+       4,785  src/main.c:278  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,172  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+       2,868  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+       2,148  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)
+loop 645 (frame 671): 18,904 busy cycles (15% of a frame), 1 frame(s)
+       4,840  src/main.c:278  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,170  src/main.c:228  s32 x = *px - layerSpeed[*pl];
+       2,866  src/main.c:238  spr->x = (s16)(x >> FP_SHIFT) + 0x80;
+       2,134  src/main.c:226  for (i = 0; i < NUM_STARS; i++, spr++, px++, pl++)

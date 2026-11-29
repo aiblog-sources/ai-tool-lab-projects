@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,124 loops; 24 late (took 2+ video frames), 75 dropped frames
+busy cycles per loop: median 74,132 (58% of a frame), p90 74,846, p99 480,477, max 820,627 (641%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 24 late loops minus the 1100 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   92,597     92,601          4    100% /   0%        src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+   83,155     83,159          4    100% /   0%        src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+   64,259     64,262          3    100% /   0%        src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+   52,524     52,526          2    100% /   0%        src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 
+   42,543     42,545          2    100% /   0%        src/main.c:81  y = c / W;
+   29,548     29,549          1    100% /   0%        src/main.c:82  x = c % W;
+    7,872      7,873          0    100% /   0%        src/main.c:83  if (x == tx && y == ty) break;
+    6,635      6,635          0    100% /   0%        src/main.c:78  while (head < tail)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,160 /loop  src/main.c:26  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.   25,205 /loop  src/main.c:64  d2 = dx * dx + dy * dy;
+ 3.    3,464 /loop  src/main.c:105  SYS_doVBlankProcess();
+ 4.    2,636 /loop  src/main.c:66  score += d2 / 4096;
+ 5.    1,981 /loop  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+ 6.    1,780 /loop  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+ 7.    1,775 /loop  src/main.c:65  if (d2 < 256) { hits++; score += 10; }
+ 8.    1,761 /loop  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+
+== Busiest loops ==
+loop 439 (frame 486): 820,627 busy cycles (641% of a frame), 7 frame(s)
+     174,490  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+     163,383  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+     124,070  src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+      99,900  src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 
+loop 664 (frame 729): 730,979 busy cycles (571% of a frame), 6 frame(s)
+     149,928  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+     146,444  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+     110,497  src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+      86,984  src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 
+loop 754 (frame 826): 666,630 busy cycles (521% of a frame), 6 frame(s)
+     148,111  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+     121,200  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+      95,208  src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+      81,682  src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 
+loop 304 (frame 339): 658,938 busy cycles (515% of a frame), 6 frame(s)
+     153,970  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+     107,882  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+      96,539  src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+      81,068  src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 
+loop 844 (frame 923): 642,076 busy cycles (502% of a frame), 6 frame(s)
+     142,355  src/main.c:87  if (y < H - 1 && dist[y + 1][x] == 0xFF) { dist[y + 1][x] 
+     113,324  src/main.c:86  if (y > 2 && dist[y - 1][x] == 0xFF) { dist[y - 1][x] = di
+      94,932  src/main.c:84  if (x > 0 && dist[y][x - 1] == 0xFF) { dist[y][x - 1] = di
+      77,016  src/main.c:85  if (x < W - 1 && dist[y][x + 1] == 0xFF) { dist[y][x + 1] 

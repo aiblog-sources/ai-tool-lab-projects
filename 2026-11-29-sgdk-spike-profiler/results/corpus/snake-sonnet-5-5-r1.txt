@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 3,818 (3% of a frame), p90 4,608, p99 21,902, max 39,150 (31%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      698        698          0     35% /   0%        src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);
+      693        693          0     35% /   0%        src/main.c:106  VDP_drawTextBG(BG_B, buf, 7, 0);
+      690        690          0     35% /   0%        src/main.c:114  VDP_drawTextBG(BG_B, buf, 33, 0);
+      654        654          0     35% /   0%        src/main.c:110  VDP_drawTextBG(BG_B, buf, 19, 0);
+      610        610          0     35% /   0%        src/main.c:108  VDP_drawTextBG(BG_B, "LEN", 15, 0);
+      580        580          0     35% /   0%        src/main.c:112  VDP_drawTextBG(BG_B, "HI", 30, 0);
+      544        649        105     98% /  16%        src/main.c:153  u16 speedups = (snakeLen - INIT_LEN) / LEN_PER_SPEEDUP;
+      398        398          0     33% /   0%        src/main.c:121  headIdx = (headIdx + 1) % MAX_LEN;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,413 /loop  src/main.c:334  SYS_doVBlankProcess();
+ 2.      318 /loop  [no game line]:0  
+ 3.      132 /loop  src/main.c:153  u16 speedups = (snakeLen - INIT_LEN) / LEN_PER_SPEEDUP;
+ 4.       58 /loop  src/main.c:307  switch (state)
+ 5.       35 /loop  src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);
+ 6.       35 /loop  src/main.c:106  VDP_drawTextBG(BG_B, buf, 7, 0);
+ 7.       35 /loop  src/main.c:114  VDP_drawTextBG(BG_B, buf, 33, 0);
+ 8.       33 /loop  src/main.c:110  VDP_drawTextBG(BG_B, buf, 19, 0);
+
+== Busiest loops ==
+loop 44 (frame 70): 39,150 busy cycles (31% of a frame), 1 frame(s)
+      10,238  src/main.c:174  VDP_clearPlane(BG_A, TRUE);
+       4,196  src/main.c:176  memset(occupied, 0, sizeof(occupied));, mostly memset.constprop.0 x1
+       3,596  src/main.c:334  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,606  src/main.c:167  VDP_clearTextAreaBG(BG_B, 8, 10, 24, 6);
+loop 284 (frame 310): 23,722 busy cycles (19% of a frame), 1 frame(s)
+       3,402  src/main.c:334  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,814  src/main.c:162  if (l2) VDP_drawTextBG(BG_B, l2, 20 - (u16) (strlen(l2) / , mostly VDP_drawTextEx.constprop.0 x1
+       2,616  src/main.c:161  VDP_drawTextBG(BG_B, l1, 20 - (u16) (strlen(l1) / 2), 12);, mostly VDP_drawTextEx.constprop.0 x1
+       1,994  src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 68 (frame 94): 21,944 busy cycles (17% of a frame), 1 frame(s)
+       3,458  src/main.c:334  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,994  src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,980  src/main.c:106  VDP_drawTextBG(BG_B, buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,970  src/main.c:114  VDP_drawTextBG(BG_B, buf, 33, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 56 (frame 82): 21,943 busy cycles (17% of a frame), 1 frame(s)
+       3,457  src/main.c:334  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,994  src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,980  src/main.c:106  VDP_drawTextBG(BG_B, buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,970  src/main.c:114  VDP_drawTextBG(BG_B, buf, 33, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 248 (frame 274): 21,940 busy cycles (17% of a frame), 1 frame(s)
+       3,402  src/main.c:334  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,994  src/main.c:104  VDP_drawTextBG(BG_B, "SCORE", 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,980  src/main.c:106  VDP_drawTextBG(BG_B, buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,970  src/main.c:114  VDP_drawTextBG(BG_B, buf, 33, 0);, mostly VDP_drawTextEx.constprop.0 x1

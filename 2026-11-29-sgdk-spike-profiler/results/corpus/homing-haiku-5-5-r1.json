@@ -1,0 +1,14 @@
+{
+ "tag": "homing-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 35045,
+ "p99": 57928,
+ "max": 73489,
+ "max_over_median": 2.1,
+ "top_avg": "src/main.c:107",
+ "top_spike": "src/main.c:151",
+ "top_spike_extra": 8971
+}

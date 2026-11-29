@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,180 loops; 19 late (took 2+ video frames), 19 dropped frames
+busy cycles per loop: median 52,442 (41% of a frame), p90 52,514, p99 129,397, max 135,088 (106%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 19 late loops minus the 1161 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   36,272     36,966        694     89% /   2%        src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+   12,740     33,075     20,335    100% / 100%        src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+    6,138      6,254        116     89% /   2%        src/main.c:93  order[j + 1] = order[j];
+    3,497      3,576         79     89% /   2%        src/main.c:102  put(o->x >> 3, o->y >> 3, o->ch);
+    3,216      3,288         73     89% /   2%        src/main.c:81  sortkey[i] = (y << 5) + (y << 3) + obj[i].x;
+    1,456      1,489         33     89% /   2%        src/main.c:89  s32 k = sortkey[cur];
+    1,072      1,096         24     89% /   2%        src/main.c:78  for (i = 0; i < NOBJ; i++)
+      735        752         17     89% /   2%        src/main.c:96  order[j + 1] = cur;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   20,540 /loop  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    9,994 /loop  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+ 3.    4,086 /loop  src/main.c:65  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 4.    3,461 /loop  src/main.c:119  SYS_doVBlankProcess();
+ 5.    2,561 /loop  src/main.c:67  score += (u32)(d2 >> 12);   /* d2 >= 0, same as d2 / 4096 
+ 6.    1,781 /loop  src/main.c:66  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,764 /loop  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,604 /loop  src/main.c:59  o->y += o->vy;
+
+== Busiest loops ==
+loop 1121 (frame 1165): 135,088 busy cycles (106% of a frame), 2 frame(s)
+      44,988  src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+      34,616  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       9,990  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+       7,656  src/main.c:93  order[j + 1] = order[j];
+loop 731 (frame 769): 133,079 busy cycles (104% of a frame), 2 frame(s)
+      43,262  src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+      34,617  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       9,988  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+       7,344  src/main.c:93  order[j + 1] = order[j];
+loop 311 (frame 341): 132,582 busy cycles (104% of a frame), 2 frame(s)
+      42,832  src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+      34,620  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      10,000  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+       7,286  src/main.c:93  order[j + 1] = order[j];
+loop 341 (frame 372): 132,580 busy cycles (104% of a frame), 2 frame(s)
+      42,822  src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+      34,624  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       9,990  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+       7,286  src/main.c:93  order[j + 1] = order[j];
+loop 1091 (frame 1134): 131,948 busy cycles (103% of a frame), 2 frame(s)
+      42,312  src/main.c:91  while (j >= 0 && sortkey[order[j]] > k)
+      34,568  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       9,998  src/main.c:68  put(o->x >> 3, o->y >> 3, o->ch);
+       7,170  src/main.c:93  order[j + 1] = order[j];

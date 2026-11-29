@@ -1,0 +1,14 @@
+{
+ "tag": "starfield-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 25533,
+ "p99": 26343,
+ "max": 26674,
+ "max_over_median": 1.04,
+ "top_avg": "src/main.c:187",
+ "top_spike": "src/main.c:183",
+ "top_spike_extra": 355
+}

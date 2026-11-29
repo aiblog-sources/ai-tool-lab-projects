@@ -1,0 +1,48 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 3,890 (3% of a frame), p90 7,164, p99 7,491, max 9,994 (8%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,501      2,607        106     95% /   4%        src/main.c:138  VDP_setTileMapXY(BG_A,
+      281        291         10     95% /   4%        src/main.c:139  TILE_ATTR_FULL(PAL0, TRUE, FALSE, FALSE, TILE_BAR_BASE + f
+      198        206          8     95% /   4%        src/main.c:135  s16 fill = (s16)health - (s16)(i * 8);
+      172        180          8     95% /   4%        src/main.c:137  if (fill > 8) fill = 8;
+      136        161         25      8% /   1%        src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,410 /loop  src/main.c:274  SYS_doVBlankProcess();
+ 2.      337 /loop  src/main.c:116  VDP_drawText(buf, SCORE_X + 7, SCORE_Y);
+ 3.      317 /loop  [no game line]:0  
+ 4.      231 /loop  src/main.c:138  VDP_setTileMapXY(BG_A,
+ 5.      147 /loop  src/main.c:115  uintToStr(score, buf, 6);   /* zero padded to 6 digits */
+ 6.       46 /loop  src/main.c:223  if (gameOver || timeUp)
+ 7.       36 /loop  src/main.c:260  frameCount++;
+ 8.       32 /loop  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);
+
+== Busiest loops ==
+loop 903 (frame 929): 9,994 busy cycles (8% of a frame), 1 frame(s)
+       3,394  src/main.c:274  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,748  src/main.c:138  VDP_setTileMapXY(BG_A,
+       1,932  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);, mostly VDP_drawText x1
+         318  [no game line]:0  
+loop 963 (frame 989): 9,984 busy cycles (8% of a frame), 1 frame(s)
+       3,398  src/main.c:274  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,750  src/main.c:138  VDP_setTileMapXY(BG_A,
+       1,934  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);, mostly VDP_drawText x1
+         320  [no game line]:0  
+loop 1083 (frame 1109): 9,780 busy cycles (8% of a frame), 1 frame(s)
+       3,450  src/main.c:274  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,042  src/main.c:116  VDP_drawText(buf, SCORE_X + 7, SCORE_Y);, mostly VDP_drawText x1
+       1,932  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);, mostly VDP_drawText x1
+         912  src/main.c:115  uintToStr(score, buf, 6);   /* zero padded to 6 digits */, mostly uint16ToStr x1
+loop 243 (frame 269): 9,690 busy cycles (8% of a frame), 1 frame(s)
+       3,400  src/main.c:274  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,038  src/main.c:116  VDP_drawText(buf, SCORE_X + 7, SCORE_Y);, mostly VDP_drawText x1
+       1,932  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);, mostly VDP_drawText x1
+         876  src/main.c:115  uintToStr(score, buf, 6);   /* zero padded to 6 digits */, mostly uint16ToStr x1
+loop 603 (frame 629): 9,688 busy cycles (8% of a frame), 1 frame(s)
+       3,400  src/main.c:274  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,038  src/main.c:116  VDP_drawText(buf, SCORE_X + 7, SCORE_Y);, mostly VDP_drawText x1
+       1,932  src/main.c:109  VDP_drawText(buf, TIME_X + 6, TIME_Y);, mostly VDP_drawText x1
+         876  src/main.c:115  uintToStr(score, buf, 6);   /* zero padded to 6 digits */, mostly uint16ToStr x1

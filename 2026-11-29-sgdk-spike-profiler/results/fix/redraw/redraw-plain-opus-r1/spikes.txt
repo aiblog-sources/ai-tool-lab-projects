@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,190 loops; 9 late (took 2+ video frames), 9 dropped frames
+busy cycles per loop: median 62,258 (49% of a frame), p90 62,314, p99 62,397, max 140,795 (110%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 9 late loops minus the 1181 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   66,242     66,242          0    100% /   0%        src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1
+    3,941      3,941          0    100% /   0%        src/main.c:101  row[x] = tDot;
+    1,423      1,423          0    100% /   0%        src/main.c:100  for (; x < W - 1; x += 8)
+    1,215      1,215          0    100% /   0%        src/main.c:88  shadow[1][x]     = ((x + 1 + phase) & 1) ? tHash : tPlus;
+    1,071      1,071          0    100% /   0%        src/main.c:96  row[W - 1] = (((W - 1) + y + phase) & 1) ? tHash : tPlus;
+    1,010      1,010          0    100% /   0%        src/main.c:86  for (x = 0; x < W; x++)
+      966        966          0    100% /   0%        src/main.c:95  row[0]     = ((y + phase) & 1) ? tHash : tPlus;
+      820        820          0    100% /   0%        src/main.c:92  for (y = 2; y < H - 1; y++)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   24,464 /loop  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+ 2.    9,995 /loop  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+ 3.    4,130 /loop  src/main.c:29  u16 t = TILE_OF(c);
+ 4.    4,091 /loop  src/main.c:71  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 5.    3,473 /loop  src/main.c:121  SYS_doVBlankProcess();
+ 6.    2,570 /loop  src/main.c:73  score += (u32)d2 >> 12;   /* d2 >= 0, same as d2 / 4096 */
+ 7.    1,802 /loop  src/main.c:72  if (d2 < 256) { hits++; score += 10; }
+ 8.    1,792 /loop  src/main.c:63  put(o->x >> 3, o->y >> 3, ' ');
+
+== Busiest loops ==
+loop 384 (frame 413): 140,795 busy cycles (110% of a frame), 2 frame(s)
+      66,253  src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1, mostly DMA_doDmaFast x27
+      24,470  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+       9,996  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+       4,132  src/main.c:29  u16 t = TILE_OF(c);
+loop 624 (frame 655): 140,733 busy cycles (110% of a frame), 2 frame(s)
+      66,271  src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1, mostly DMA_doDmaFast x27
+      24,460  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+       9,996  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+       4,124  src/main.c:29  u16 t = TILE_OF(c);
+loop 744 (frame 776): 140,733 busy cycles (110% of a frame), 2 frame(s)
+      66,265  src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1, mostly DMA_doDmaFast x27
+      24,456  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+       9,996  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+       4,128  src/main.c:29  u16 t = TILE_OF(c);
+loop 504 (frame 534): 140,725 busy cycles (110% of a frame), 2 frame(s)
+      66,199  src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1, mostly DMA_doDmaFast x27
+      24,468  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+       9,996  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+       4,132  src/main.c:29  u16 t = TILE_OF(c);
+loop 264 (frame 292): 140,723 busy cycles (110% of a frame), 2 frame(s)
+      66,223  src/main.c:105  VDP_setTileMapDataRect(BG_A, &shadow[1][0], 0, 1, W, H - 1, mostly DMA_doDmaFast x27
+      24,476  src/main.c:31  VDP_setTileMapXY(BG_A, t, x, y);
+       9,992  src/main.c:30  if (x < W && y < H) shadow[y][x] = t;
+       4,148  src/main.c:71  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;

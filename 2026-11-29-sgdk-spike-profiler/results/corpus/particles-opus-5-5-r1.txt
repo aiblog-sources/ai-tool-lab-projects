@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 10,445 (8% of a frame), p90 32,915, p99 33,795, max 98,739 (77%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    4,218      5,321      1,103    100% / 100%        src/main.c:156  VDP_setSpriteFull(count,
+    1,663      2,102        440    100% /  26%        src/main.c:129  p->x  += p->vx;
+    1,649      1,649          0     10% /   0%        src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;
+    1,551      1,551          0     10% /   0%        src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;
+    1,545      1,942        397    100% /  26%        src/main.c:158  FROM_FP(p->y) - 4,
+    1,438      1,824        386    100% /  26%        src/main.c:128  p->vy += GRAVITY;
+    1,392      1,750        357    100% /  26%        src/main.c:157  FROM_FP(p->x) - 4,
+    1,360      1,728        368    100% /  26%        src/main.c:136  if (sx < -8 || sx > SCREEN_W + 8 || sy > SCREEN_H + 8)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,794 /loop  src/main.c:233  SYS_doVBlankProcess();
+ 2.    1,314 /loop  src/main.c:156  VDP_setSpriteFull(count,
+ 3.    1,246 /loop  src/main.c:149  if (p->life <= 0) continue;
+ 4.    1,162 /loop  src/main.c:123  for (u16 i = 0; i < NUM_PARTICLES; i++)
+ 5.    1,162 /loop  src/main.c:146  for (u16 i = 0; i < NUM_PARTICLES; i++)
+ 6.    1,044 /loop  src/main.c:126  if (p->life <= 0) continue;
+ 7.    1,035 /loop  src/main.c:178  VDP_updateSprites(count, DMA_QUEUE);
+ 8.      523 /loop  src/main.c:129  p->x  += p->vx;
+
+== Busiest loops ==
+loop 575 (frame 600): 98,739 busy cycles (77% of a frame), 1 frame(s)
+      16,528  src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;, mostly __mulsi3 x48
+      15,542  src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;, mostly __mulsi3 x48
+       7,872  src/main.c:79  i %= 48;
+       6,048  src/main.c:110  s32 speed = SPEED_MIN + (random() % SPEED_RANGE);
+loop 95 (frame 120): 98,715 busy cycles (77% of a frame), 1 frame(s)
+      16,482  src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;, mostly __mulsi3 x48
+      15,512  src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;, mostly __mulsi3 x48
+       7,874  src/main.c:79  i %= 48;
+       6,048  src/main.c:110  s32 speed = SPEED_MIN + (random() % SPEED_RANGE);
+loop 235 (frame 260): 98,693 busy cycles (77% of a frame), 1 frame(s)
+      16,504  src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;, mostly __mulsi3 x48
+      15,518  src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;, mostly __mulsi3 x48
+       7,876  src/main.c:79  i %= 48;
+       6,048  src/main.c:110  s32 speed = SPEED_MIN + (random() % SPEED_RANGE);
+loop 175 (frame 200): 98,661 busy cycles (77% of a frame), 1 frame(s)
+      16,492  src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;, mostly __mulsi3 x48
+      15,516  src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;, mostly __mulsi3 x48
+       7,872  src/main.c:79  i %= 48;
+       6,046  src/main.c:110  s32 speed = SPEED_MIN + (random() % SPEED_RANGE);
+loop 475 (frame 500): 98,627 busy cycles (77% of a frame), 1 frame(s)
+      16,464  src/main.c:115  p->vy = (((s32)sin48(i) * speed) >> 8) - UP_BIAS;, mostly __mulsi3 x48
+      15,502  src/main.c:114  p->vx = ((s32)cos48(i) * speed) >> 8;, mostly __mulsi3 x48
+       7,872  src/main.c:79  i %= 48;
+       6,048  src/main.c:110  s32 speed = SPEED_MIN + (random() % SPEED_RANGE);

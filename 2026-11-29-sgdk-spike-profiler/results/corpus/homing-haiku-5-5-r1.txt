@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 35,045 (27% of a frame), p90 35,542, p99 57,928, max 73,489 (57%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    8,971      9,099        128    100% /   1%        src/main.c:151  p[i - 1] = (char)('0' + (v % 10));
+    4,646      4,712         66    100% /   1%        src/main.c:152  v /= 10;
+    2,846      2,887         40    100% /   1%        src/main.c:165  VDP_drawText(buf, 1, 1);
+    2,284      2,316         33    100% /   1%        src/main.c:170  VDP_drawText(buf, 30, 1);
+    1,400      1,420         20    100% /   1%        src/main.c:163  p = putNum(p, score % 100000000UL, 8);
+      903        915         13    100% /   1%        src/main.c:168  p = putNum(p, secs % 10000UL, 4);
+      374        379          5    100% /   1%        src/main.c:144  while (*s) *p++ = *s++;
+      314        315          1     93% /   0%        src/main.c:80  s32 fy = (s32)(random() % (ARENA_H - SPR_PX + 1)) * ONE_PX
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    5,503 /loop  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;
+ 2.    5,461 /loop  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;
+ 3.    5,107 /loop  src/main.c:99  u32 dist = isqrt32((u32)(dx * dx + dy * dy));
+ 4.    3,430 /loop  src/main.c:247  SYS_doVBlankProcess();
+ 5.    3,295 /loop  src/main.c:138  VDP_updateSprites(NUM_ENEMIES + 1, DMA);
+ 6.    2,439 /loop  src/main.c:65  if (n >= res + bit) {
+ 7.    1,272 /loop  src/main.c:67  res = (res >> 1) + bit;
+ 8.    1,247 /loop  src/main.c:63  while (bit > n) bit >>= 2;
+
+== Busiest loops ==
+loop 45 (frame 70): 73,489 busy cycles (57% of a frame), 1 frame(s)
+      10,356  src/main.c:202  VDP_clearPlane(BG_A, TRUE);, mostly VDP_clearPlane.part.0 x1
+       9,112  src/main.c:151  p[i - 1] = (char)('0' + (v % 10));, mostly __umodsi3 x10
+       5,542  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,484  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+loop 660 (frame 685): 58,275 busy cycles (46% of a frame), 1 frame(s)
+       9,100  src/main.c:151  p[i - 1] = (char)('0' + (v % 10));, mostly __umodsi3 x10
+       5,576  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,530  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,366  src/main.c:99  u32 dist = isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+loop 748 (frame 773): 58,203 busy cycles (45% of a frame), 1 frame(s)
+       9,096  src/main.c:151  p[i - 1] = (char)('0' + (v % 10));, mostly __umodsi3 x10
+       5,580  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,572  src/main.c:99  u32 dist = isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+       5,564  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+loop 1114 (frame 1139): 58,074 busy cycles (45% of a frame), 1 frame(s)
+       9,098  src/main.c:151  p[i - 1] = (char)('0' + (v % 10));, mostly __umodsi3 x10
+       5,536  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,460  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       4,886  src/main.c:99  u32 dist = isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16
+loop 658 (frame 683): 58,006 busy cycles (45% of a frame), 1 frame(s)
+       9,102  src/main.c:151  p[i - 1] = (char)('0' + (v % 10));, mostly __umodsi3 x10
+       5,578  src/main.c:107  e->x += dx * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,542  src/main.c:108  e->y += dy * ENEMY_SPEED / (s32)dist;, mostly __divsi3 x8
+       5,434  src/main.c:99  u32 dist = isqrt32((u32)(dx * dx + dy * dy));, mostly __mulsi3 x16

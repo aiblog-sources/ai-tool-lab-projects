@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 45,962 (36% of a frame), p90 46,022, p99 81,520, max 82,214 (64%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    6,770      6,770          0     33% /   0%        src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+    1,080      1,080          0     33% /   0%        src/main.c:158  p[0] = s[0]; p[1] = s[1]; p[2] = s[2]; p[3] = s[3]; p[4] =
+      534     10,850     10,316    100% / 100%        src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+      454        454          0     33% /   0%        src/main.c:157  const char *s = coordtxt[c - CMIN];
+      413        413          0     33% /   0%        src/main.c:53  __asm__ ("divu.w %1,%0" : "+d"(n) : "d"(d) : "cc");
+      356      6,791      6,435    100% / 100%        src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+      270        270          0     33% /   0%        src/main.c:232  if (i < 10) { *p++ = ' '; *p++ = '0' + i; }
+      257        257          0     33% /   0%        src/main.c:155  if (c >= CMIN && c <= CMAX)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   10,343 /loop  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+ 2.    6,453 /loop  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+ 3.    5,146 /loop  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);
+ 4.    4,092 /loop  src/main.c:208  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 5.    3,462 /loop  src/main.c:262  SYS_doVBlankProcess();
+ 6.    2,566 /loop  src/main.c:210  score += d2 >> 12;   /* d2 >= 0, identical to d2 / 4096 */
+ 7.    1,805 /loop  src/main.c:209  if (d2 < 256) { hits++; score += 10; }
+ 8.    1,799 /loop  src/main.c:201  put(o->x >> 3, o->y >> 3, ' ');
+
+== Busiest loops ==
+loop 904 (frame 937): 82,214 busy cycles (64% of a frame), 1 frame(s)
+      20,318  src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+      11,924  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+       7,494  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+       5,146  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);
+loop 1204 (frame 1237): 82,212 busy cycles (64% of a frame), 1 frame(s)
+      20,318  src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+      11,924  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+       7,492  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+       5,146  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);
+loop 964 (frame 997): 82,178 busy cycles (64% of a frame), 1 frame(s)
+      20,318  src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+      11,922  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+       7,498  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+       5,146  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);
+loop 664 (frame 697): 82,146 busy cycles (64% of a frame), 1 frame(s)
+      20,318  src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+      11,924  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+       7,488  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+       5,146  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);
+loop 784 (frame 817): 82,114 busy cycles (64% of a frame), 1 frame(s)
+      20,318  src/main.c:44  while (len--) VDP_DATA_PORT16 = FONT_ATTR + (u16)(*s++ - 3
+      11,924  src/main.c:28  VDP_CTRL_PORT32 = 0x40000000UL | ((u32)(addr & 0x3FFF) << 
+       7,504  src/main.c:27  const u16 addr = planeA_addr + ((x + y * plane_w) << 1);
+       5,146  src/main.c:34  VDP_DATA_PORT16 = FONT_ATTR + (u16)(c - 32);

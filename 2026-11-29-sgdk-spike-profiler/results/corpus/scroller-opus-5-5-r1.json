@@ -1,0 +1,14 @@
+{
+ "tag": "scroller-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 5619,
+ "p99": 11399,
+ "max": 11449,
+ "max_over_median": 2.04,
+ "top_avg": "src/main.c:262",
+ "top_spike": "src/main.c:151",
+ "top_spike_extra": 2838
+}

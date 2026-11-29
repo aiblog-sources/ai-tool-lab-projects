@@ -1,0 +1,32 @@
+{
+ "panel": {
+  "function": "draw_panel",
+  "every": 60,
+  "what": "sprintf with 32-bit numbers and 32-bit divisions"
+ },
+ "wave": {
+  "function": "spawn_wave",
+  "every": 90,
+  "what": "integer sqrt and two s32 divisions per object"
+ },
+ "sort": {
+  "function": "sort_by_y",
+  "every": 30,
+  "what": "bubble sort with 32-bit keys computed in the comparison"
+ },
+ "redraw": {
+  "function": "redraw_border",
+  "every": 120,
+  "what": "1,080 VDP_setTileMapXY calls over the whole plane"
+ },
+ "path": {
+  "function": "find_path",
+  "every": 45,
+  "what": "BFS over the 40x28 grid with / and % by 40 per cell"
+ },
+ "save": {
+  "function": "autosave",
+  "every": 100,
+  "what": "bitwise CRC-16 over 512 bytes"
+ }
+}

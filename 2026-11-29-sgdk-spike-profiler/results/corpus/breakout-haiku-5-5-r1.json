@@ -1,0 +1,14 @@
+{
+ "tag": "breakout-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 5070,
+ "p99": 10610,
+ "max": 21968,
+ "max_over_median": 4.33,
+ "top_avg": "src/main.c:449",
+ "top_spike": "src/main.c:218",
+ "top_spike_extra": 1223
+}

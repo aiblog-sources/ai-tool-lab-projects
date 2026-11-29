@@ -1,0 +1,9 @@
+[01m[Ksrc/main.c:48:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_CTRL_PORT instead.
+[01m[Ksrc/main.c:20:42:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K)[m[K' token
+[01m[Ksrc/main.c:49:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_DATA_PORT instead.
+[01m[Ksrc/main.c:21:42:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K)[m[K' token
+[01m[Ksrc/main.c:55:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_CTRL_PORT instead.
+[01m[Ksrc/main.c:20:42:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K)[m[K' token
+[01m[Ksrc/main.c:56:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_DATA_PORT instead.
+[01m[Ksrc/main.c:21:42:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K)[m[K' token
+make: *** [/sgdk/makefile.gen:213: out/src/main.o] Error 1

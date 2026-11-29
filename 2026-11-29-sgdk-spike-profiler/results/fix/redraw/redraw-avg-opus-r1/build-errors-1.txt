@@ -1,0 +1,11 @@
+[01m[Ksrc/main.c:90:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:90:44:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:96:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:96:44:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:105:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:105:47:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:113:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:113:61:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+[01m[Ksrc/main.c:117:11:[m[K [01;31m[Kerror: [m[KThis definition is deprecated, use VDP_WRITE_VRAM_ADDR instead.
+[01m[Ksrc/main.c:117:63:[m[K [01;31m[Kerror: [m[Kexpected expression before '[01m[K;[m[K' token
+make: *** [/sgdk/makefile.gen:213: out/src/main.o] Error 1

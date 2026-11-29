@@ -1,0 +1,47 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,163 loops; 36 late (took 2+ video frames), 36 dropped frames
+busy cycles per loop: median 56,672 (44% of a frame), p90 120,616, p99 183,849, max 183,850 (144%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 36 late loops minus the 1127 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+  116,135    116,135          0    100% /   0%        src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */
+    7,128     14,256      7,128    100% / 100%        src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */
+    3,478      3,478          0    100% /   0%        src/main.c:34  for (i = 0; i < 150; i++)
+      302        604        302    100% / 100%        [no game line]:0  
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   44,282 /loop  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */
+ 2.    7,733 /loop  src/main.c:32  acc += num[i & 7] / den[(i + 3) & 7];   /* LINE_MID */
+ 3.    7,349 /loop  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */
+ 4.    3,595 /loop  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */
+ 5.    3,468 /loop  src/main.c:37  SYS_doVBlankProcess();
+ 6.    1,360 /loop  src/main.c:28  for (i = 0; i < 60; i++)
+ 7.      311 /loop  [no game line]:0  
+ 8.      240 /loop  src/main.c:31  for (i = 0; i < 80; i++)
+
+== Busiest loops ==
+loop 53 (frame 79): 183,850 busy cycles (144% of a frame), 2 frame(s)
+     116,136  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */, mostly __divsi3 x150
+      44,282  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */, mostly __divsi3 x60
+      14,256  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */, mostly __divsi3 x20
+       3,504  src/main.c:37  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 277 (frame 310): 183,850 busy cycles (144% of a frame), 2 frame(s)
+     116,136  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */, mostly __divsi3 x150
+      44,282  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */, mostly __divsi3 x60
+      14,256  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */, mostly __divsi3 x20
+       3,504  src/main.c:37  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 501 (frame 541): 183,850 busy cycles (144% of a frame), 2 frame(s)
+     116,136  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */, mostly __divsi3 x150
+      44,282  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */, mostly __divsi3 x60
+      14,256  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */, mostly __divsi3 x20
+       3,504  src/main.c:37  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 725 (frame 772): 183,850 busy cycles (144% of a frame), 2 frame(s)
+     116,136  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */, mostly __divsi3 x150
+      44,282  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */, mostly __divsi3 x60
+      14,256  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */, mostly __divsi3 x20
+       3,504  src/main.c:37  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+loop 949 (frame 1003): 183,850 busy cycles (144% of a frame), 2 frame(s)
+     116,136  src/main.c:35  acc += num[i & 7] / den[(i + 5) & 7];   /* LINE_SPIKE */, mostly __divsi3 x150
+      44,282  src/main.c:29  acc += num[i & 7] / den[i & 7];      /* LINE_STEADY */, mostly __divsi3 x60
+      14,256  src/main.c:18  vacc += num[i & 7] / den[(i + 1) & 7];   /* LINE_VDIV */, mostly __divsi3 x20
+       3,504  src/main.c:37  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1

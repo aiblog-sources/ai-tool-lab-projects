@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 74,176 (58% of a frame), p90 74,812, p99 75,346, max 115,566 (90%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,851      2,851          0     17% /   0%        src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+    1,088     26,272     25,185    100% / 100%        src/main.c:66  d2 = dx * dx + dy * dy;
+      639        639          0     17% /   0%        src/main.c:102  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + (W - 1) * 2))
+      531        531          0     17% /   0%        src/main.c:100  *ctrl = VDP_WRITE_VRAM_ADDR((u32) rowAddr);
+      474        474          0     17% /   0%        src/main.c:95  *data = ((x + y + phase) & 1) ? tHash : tPlus;
+      438        438          0     17% /   0%        src/main.c:88  const u16 rowAddr = VDP_getPlaneAddress(BG_A, 0, y);
+      333        333          0     17% /   0%        src/main.c:94  for (x = 0; x < W; x++)
+      257        257          0     17% /   0%        src/main.c:108  for (; x < W - 1; x += 8)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   25,239 /loop  src/main.c:66  d2 = dx * dx + dy * dy;
+ 2.   24,898 /loop  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+ 3.    4,091 /loop  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -
+ 4.    3,463 /loop  src/main.c:132  SYS_doVBlankProcess();
+ 5.    2,636 /loop  src/main.c:68  score += d2 / 4096;
+ 6.    1,776 /loop  src/main.c:67  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,761 /loop  src/main.c:59  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,602 /loop  src/main.c:61  o->y += o->vy;
+
+== Busiest loops ==
+loop 624 (frame 650): 115,566 busy cycles (90% of a frame), 1 frame(s)
+      26,098  src/main.c:66  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      24,908  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+      17,104  src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+       4,152  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -
+loop 144 (frame 170): 115,508 busy cycles (90% of a frame), 1 frame(s)
+      26,004  src/main.c:66  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      24,890  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+      17,104  src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+       4,158  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -
+loop 384 (frame 410): 115,442 busy cycles (90% of a frame), 1 frame(s)
+      25,964  src/main.c:66  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      24,900  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+      17,104  src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+       4,154  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -
+loop 1104 (frame 1130): 115,326 busy cycles (90% of a frame), 1 frame(s)
+      25,906  src/main.c:66  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      24,906  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+      17,104  src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+       4,152  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -
+loop 504 (frame 530): 115,012 busy cycles (90% of a frame), 1 frame(s)
+      25,486  src/main.c:66  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      24,898  src/main.c:28  VDP_setTileMapXY(BG_A, tile_of(c), x, y);
+      17,104  src/main.c:110  *ctrl = VDP_WRITE_VRAM_ADDR((u32) (rowAddr + x * 2));
+       4,156  src/main.c:23  return TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_FONT_INDEX + c -

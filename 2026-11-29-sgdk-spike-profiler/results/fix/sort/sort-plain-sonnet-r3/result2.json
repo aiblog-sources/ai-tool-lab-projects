@@ -1,0 +1,26 @@
+{
+ "tag": "sort-plain-sonnet-r3",
+ "scene": "sort",
+ "cond": "plain",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "round": 2,
+ "builds": true,
+ "build_rounds": 1,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 112370,
+ "median_busy": 44454,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 2,
+ "cost_usd": 0.1084,
+ "claude_wall_s": 63.0,
+ "output_tokens": 8899
+}

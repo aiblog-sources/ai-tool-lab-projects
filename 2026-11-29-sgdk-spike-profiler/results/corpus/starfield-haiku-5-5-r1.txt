@@ -1,0 +1,45 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 25,533 (20% of a frame), p90 25,858, p99 26,343, max 26,674 (21%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      355        404         49    100% /  26%        src/main.c:183  s->y = rnd() % SCREEN_H;
+       72         82         10    100% /  26%        src/main.c:110  rngState ^= (u16)(rngState >> 9);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    7,548 /loop  src/main.c:187  VDP_setSpriteFull(
+ 2.    4,819 /loop  src/main.c:207  SYS_doVBlankProcess();
+ 3.    4,032 /loop  src/main.c:178  s->x -= layerSpeed[s->layer];
+ 4.    3,713 /loop  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T
+ 5.    2,243 /loop  src/main.c:174  for (i = 0; i < NUM_STARS; i++)
+ 6.      977 /loop  src/main.c:206  VDP_updateSprites(NUM_STARS + 1, DMA_QUEUE);
+ 7.      768 /loop  src/main.c:180  if (s->x < 0)
+ 8.      535 /loop  src/main.c:193  (i == NUM_STARS - 1) ? 0 : (i + 2));
+
+== Busiest loops ==
+loop 1089 (frame 1114): 26,674 busy cycles (21% of a frame), 1 frame(s)
+       7,492  src/main.c:187  VDP_setSpriteFull(
+       4,858  src/main.c:207  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,032  src/main.c:178  s->x -= layerSpeed[s->layer];
+       3,716  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T
+loop 449 (frame 474): 26,639 busy cycles (21% of a frame), 1 frame(s)
+       7,494  src/main.c:187  VDP_setSpriteFull(
+       4,805  src/main.c:207  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,028  src/main.c:178  s->x -= layerSpeed[s->layer];
+       3,720  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T
+loop 769 (frame 794): 26,637 busy cycles (21% of a frame), 1 frame(s)
+       7,490  src/main.c:187  VDP_setSpriteFull(
+       4,821  src/main.c:207  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,032  src/main.c:178  s->x -= layerSpeed[s->layer];
+       3,718  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T
+loop 129 (frame 154): 26,611 busy cycles (21% of a frame), 1 frame(s)
+       7,492  src/main.c:187  VDP_setSpriteFull(
+       4,801  src/main.c:207  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,032  src/main.c:178  s->x -= layerSpeed[s->layer];
+       3,716  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T
+loop 239 (frame 264): 26,407 busy cycles (21% of a frame), 1 frame(s)
+       7,506  src/main.c:187  VDP_setSpriteFull(
+       4,855  src/main.c:207  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       4,032  src/main.c:178  s->x -= layerSpeed[s->layer];
+       3,714  src/main.c:192  TILE_ATTR_FULL(layerPal[s->layer], 0, FALSE, FALSE, STAR_T

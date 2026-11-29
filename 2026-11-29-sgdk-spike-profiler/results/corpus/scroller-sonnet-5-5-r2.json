@@ -1,0 +1,14 @@
+{
+ "tag": "scroller-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 5255,
+ "p99": 18681,
+ "max": 19056,
+ "max_over_median": 3.63,
+ "top_avg": "src/main.c:270",
+ "top_spike": "src/main.c:184",
+ "top_spike_extra": 8594
+}

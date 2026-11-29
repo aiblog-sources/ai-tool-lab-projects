@@ -1,0 +1,14 @@
+{
+ "tag": "snake-haiku-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 3764,
+ "p99": 5718,
+ "max": 28784,
+ "max_over_median": 7.65,
+ "top_avg": "src/main.c:252",
+ "top_spike": "src/main.c:234",
+ "top_spike_extra": 2170
+}

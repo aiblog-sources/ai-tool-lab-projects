@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 3,878 (3% of a frame), p90 4,641, p99 6,172, max 72,212 (56%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    2,129      3,317      1,188    100% /  35%        src/main.c:329  SYS_doVBlankProcess();
+    1,563      1,563          0     63% /   0%        src/main.c:124  VDP_setTileMapXY(BG_A, ATTR(tileIdx), x, y);
+      433        664        231    100% /  35%        src/main.c:147  u16 reduce = (snakeLen - START_LEN) / 3;
+      342        342          0      3% /   0%        src/main.c:205  VDP_clearPlane(BG_A, TRUE);
+      222        222          0      3% /   0%        src/main.c:209  grid[y][x] = 0;
+      168        168          0     63% /   0%        src/main.c:129  VDP_setTileMapXY(BG_A, 0, x, y);
+       84         84          0      3% /   0%        src/main.c:378  VDP_drawText("PRESS START", 14, 14);
+       84         84          0      3% /   0%        src/main.c:377  VDP_drawText(" GAME OVER ", 14, 12);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    2,123 /loop  src/main.c:197  SYS_doVBlankProcess();
+ 2.    1,294 /loop  src/main.c:329  SYS_doVBlankProcess();
+ 3.      318 /loop  [no game line]:0  
+ 4.      253 /loop  src/main.c:147  u16 reduce = (snakeLen - START_LEN) / 3;
+ 5.       78 /loop  src/main.c:124  VDP_setTileMapXY(BG_A, ATTR(tileIdx), x, y);
+ 6.       75 /loop  src/main.c:196  random();                       /* keep the RNG state movi
+ 7.       24 /loop  src/main.c:181  else if ((pad & BUTTON_RIGHT) && curDir != DIR_LEFT) nextD
+ 8.       17 /loop  src/main.c:205  VDP_clearPlane(BG_A, TRUE);
+
+== Busiest loops ==
+loop 44 (frame 70): 72,212 busy cycles (56% of a frame), 1 frame(s)
+      35,748  src/main.c:124  VDP_setTileMapXY(BG_A, ATTR(tileIdx), x, y);
+      10,274  src/main.c:205  VDP_clearPlane(BG_A, TRUE);
+       6,670  src/main.c:209  grid[y][x] = 0;
+       3,504  src/main.c:197  SYS_doVBlankProcess();
+loop 274 (frame 300): 72,036 busy cycles (56% of a frame), 1 frame(s)
+      35,748  src/main.c:124  VDP_setTileMapXY(BG_A, ATTR(tileIdx), x, y);
+      10,274  src/main.c:205  VDP_clearPlane(BG_A, TRUE);
+       6,666  src/main.c:209  grid[y][x] = 0;
+       3,310  src/main.c:197  SYS_doVBlankProcess();
+loop 501 (frame 527): 10,596 busy cycles (8% of a frame), 1 frame(s)
+       3,350  src/main.c:329  SYS_doVBlankProcess();
+       2,510  src/main.c:377  VDP_drawText(" GAME OVER ", 14, 12);, mostly VDP_drawText x1
+       2,510  src/main.c:378  VDP_drawText("PRESS START", 14, 14);, mostly VDP_drawText x1
+         664  src/main.c:147  u16 reduce = (snakeLen - START_LEN) / 3;, mostly __divsi3 x1
+loop 271 (frame 297): 10,582 busy cycles (8% of a frame), 1 frame(s)
+       3,300  src/main.c:329  SYS_doVBlankProcess();
+       2,506  src/main.c:378  VDP_drawText("PRESS START", 14, 14);, mostly VDP_drawText x1
+       2,504  src/main.c:377  VDP_drawText(" GAME OVER ", 14, 12);, mostly VDP_drawText x1
+         664  src/main.c:147  u16 reduce = (snakeLen - START_LEN) / 3;, mostly __divsi3 x1
+loop 297 (frame 323): 6,215 busy cycles (5% of a frame), 1 frame(s)
+       3,457  src/main.c:329  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+         664  src/main.c:147  u16 reduce = (snakeLen - START_LEN) / 3;, mostly __divsi3 x1
+         618  src/main.c:124  VDP_setTileMapXY(BG_A, ATTR(tileIdx), x, y);
+         320  [no game line]:0  

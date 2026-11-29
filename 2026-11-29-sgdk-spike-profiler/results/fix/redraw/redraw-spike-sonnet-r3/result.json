@@ -1,0 +1,25 @@
+{
+ "tag": "redraw-spike-sonnet-r3",
+ "scene": "redraw",
+ "cond": "spike",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "builds": true,
+ "build_rounds": 1,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 88291,
+ "median_busy": 52716,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 2,
+ "cost_usd": 0.0903,
+ "claude_wall_s": 51.4,
+ "output_tokens": 7558
+}

@@ -1,0 +1,14 @@
+{
+ "tag": "starfield-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 18225,
+ "p99": 18886,
+ "max": 19229,
+ "max_over_median": 1.06,
+ "top_avg": "src/main.c:278",
+ "top_spike": "src/main.c:152",
+ "top_spike_extra": 381
+}

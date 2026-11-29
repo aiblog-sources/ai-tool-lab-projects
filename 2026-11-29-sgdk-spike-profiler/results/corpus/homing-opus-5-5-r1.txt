@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 7,433 (6% of a frame), p90 11,179, p99 11,317, max 30,875 (24%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      555        617         63    100% /  11%        src/main.c:152  __asm__ ("divs.w %2, %0" : "=d"(num) : "0"(num), "dmi"(den
+      359        400         40     98% /  11%        src/main.c:385  if ((iabs16(FROM_FP(e->x) - px) < 6) && (iabs16(FROM_FP(e-
+      344        386         42     98% /  11%        src/main.c:382  e->y += e->vy;
+      297        333         36     98% /  11%        src/main.c:381  e->x += e->vx;
+      273        303         31    100% /  11%        src/main.c:145  return (v < 0) ? -v : v;
+      261        293         32     98% /  11%        src/main.c:374  for (i = 0; i < NUM_ENEMIES; i++)
+      260        289         29    100% /  11%        src/main.c:162  return (s16)((((s32)mx * 123) + ((s32)mn * 51)) >> 7);
+      196        220         24     98% /  11%        src/main.c:379  if ((i & 3) == slot) aimEnemy(e);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,747 /loop  src/main.c:495  SYS_doVBlankProcess();
+ 2.    1,430 /loop  src/main.c:437  VDP_updateSprites(SPR_COUNT, DMA_QUEUE);
+ 3.    1,428 /loop  src/main.c:431  VDP_setSpriteFull(idx, FROM_FP(enemies[i].x), FROM_FP(enem
+ 4.      318 /loop  [no game line]:0  
+ 5.      182 /loop  src/main.c:416  VDP_setSpriteFull(SPR_PLAYER, FROM_FP(playerX), FROM_FP(pl
+ 6.      122 /loop  src/main.c:421  VDP_setSpriteFull(SPR_GEM, gemX, gemY,
+ 7.       90 /loop  src/main.c:152  __asm__ ("divs.w %2, %0" : "=d"(num) : "0"(num), "dmi"(den
+ 8.       59 /loop  src/main.c:382  e->y += e->vy;
+
+== Busiest loops ==
+loop 275 (frame 300): 30,875 busy cycles (24% of a frame), 1 frame(s)
+       3,785  src/main.c:495  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,528  src/main.c:167  return random() % range;
+       2,366  src/main.c:152  __asm__ ("divs.w %2, %0" : "=d"(num) : "0"(num), "dmi"(den
+       2,240  src/main.c:268  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawTextEx.constprop.0 x1
+loop 335 (frame 360): 17,295 busy cycles (14% of a frame), 1 frame(s)
+       3,729  src/main.c:495  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,216  src/main.c:253  VDP_drawText(buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       2,104  src/main.c:261  VDP_drawText(buf, 35, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,430  src/main.c:431  VDP_setSpriteFull(idx, FROM_FP(enemies[i].x), FROM_FP(enem
+loop 68 (frame 93): 17,101 busy cycles (13% of a frame), 1 frame(s)
+       3,787  src/main.c:495  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,222  src/main.c:253  VDP_drawText(buf, 7, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       2,108  src/main.c:261  VDP_drawText(buf, 35, 0);, mostly VDP_drawTextEx.constprop.0 x1
+       1,428  src/main.c:431  VDP_setSpriteFull(idx, FROM_FP(enemies[i].x), FROM_FP(enem
+loop 110 (frame 135): 15,375 busy cycles (12% of a frame), 1 frame(s)
+       3,948  src/main.c:481  VDP_drawText("GAME OVER - PRESS START", 8, 14);, mostly VDP_drawTextEx.constprop.0 x1
+       3,783  src/main.c:495  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,430  src/main.c:431  VDP_setSpriteFull(idx, FROM_FP(enemies[i].x), FROM_FP(enem
+       1,430  src/main.c:437  VDP_updateSprites(SPR_COUNT, DMA_QUEUE);, mostly DMA_transfer.isra.0 x1
+loop 380 (frame 405): 15,291 busy cycles (12% of a frame), 1 frame(s)
+       3,948  src/main.c:481  VDP_drawText("GAME OVER - PRESS START", 8, 14);, mostly VDP_drawTextEx.constprop.0 x1
+       3,729  src/main.c:495  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       1,430  src/main.c:431  VDP_setSpriteFull(idx, FROM_FP(enemies[i].x), FROM_FP(enem
+       1,430  src/main.c:437  VDP_updateSprites(SPR_COUNT, DMA_QUEUE);, mostly DMA_transfer.isra.0 x1

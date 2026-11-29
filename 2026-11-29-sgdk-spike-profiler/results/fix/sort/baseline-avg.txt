@@ -1,0 +1,9 @@
+busy cycles per loop: median 74,477 (58% of a frame), p90 75,224, p99 364,701, max 365,844 (286%); budget 128,005
+ 1.   29,945 /loop  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.   25,231 /loop  src/main.c:62  d2 = dx * dx + dy * dy;
+ 3.    8,008 /loop  src/main.c:75  if ((s32)obj[order[j]].y * W + obj[order[j]].x > (s32)obj[
+ 4.    3,465 /loop  src/main.c:97  SYS_doVBlankProcess();
+ 5.    2,599 /loop  src/main.c:64  score += d2 / 4096;
+ 6.    1,801 /loop  src/main.c:63  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,760 /loop  src/main.c:55  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,623 /loop  src/main.c:57  o->y += o->vy;

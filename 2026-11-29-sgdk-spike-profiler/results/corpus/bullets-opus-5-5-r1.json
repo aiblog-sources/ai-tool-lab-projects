@@ -1,0 +1,14 @@
+{
+ "tag": "bullets-opus-5-5-r1",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 15320,
+ "p99": 19694,
+ "max": 20888,
+ "max_over_median": 1.36,
+ "top_avg": "src/main.c:299",
+ "top_spike": "src/main.c:129",
+ "top_spike_extra": 537
+}

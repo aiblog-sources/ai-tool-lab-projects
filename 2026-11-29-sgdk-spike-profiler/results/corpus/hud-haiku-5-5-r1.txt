@@ -1,0 +1,43 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 24,334 (19% of a frame), p90 24,388, p99 24,434, max 24,468 (19%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    7,377 /loop  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);
+ 2.    3,662 /loop  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);
+ 3.    3,421 /loop  src/main.c:178  SYS_doVBlankProcess();
+ 4.    2,811 /loop  src/main.c:58  value /= 10;
+ 5.    2,748 /loop  src/main.c:96  VDP_setTileMapXY(BG_A,
+ 6.    2,006 /loop  src/main.c:79  VDP_drawTextBG(BG_A, buf, 7, 2);
+ 7.      351 /loop  src/main.c:93  else if (remaining >= 8) fill = 8;
+ 8.      344 /loop  src/main.c:72  buf[0] = '0' + (char)((minutes / 10) % 10);
+
+== Busiest loops ==
+loop 38 (frame 64): 24,468 busy cycles (19% of a frame), 1 frame(s)
+       7,384  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);, mostly __umodsi3 x8
+       3,660  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);, mostly VDP_setTileMapDataRowEx.constprop.0 x2
+       3,516  src/main.c:178  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,820  src/main.c:58  value /= 10;, mostly __udivsi3 x6
+loop 40 (frame 66): 24,464 busy cycles (19% of a frame), 1 frame(s)
+       7,384  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);, mostly __umodsi3 x8
+       3,660  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);, mostly VDP_setTileMapDataRowEx.constprop.0 x2
+       3,512  src/main.c:178  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,820  src/main.c:58  value /= 10;, mostly __udivsi3 x6
+loop 36 (frame 62): 24,461 busy cycles (19% of a frame), 1 frame(s)
+       7,384  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);, mostly __umodsi3 x8
+       3,660  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);, mostly VDP_setTileMapDataRowEx.constprop.0 x2
+       3,509  src/main.c:178  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,820  src/main.c:58  value /= 10;, mostly __udivsi3 x6
+loop 43 (frame 69): 24,461 busy cycles (19% of a frame), 1 frame(s)
+       7,384  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);, mostly __umodsi3 x8
+       3,660  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);, mostly VDP_setTileMapDataRowEx.constprop.0 x2
+       3,509  src/main.c:178  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,820  src/main.c:58  value /= 10;, mostly __udivsi3 x6
+loop 603 (frame 629): 24,453 busy cycles (19% of a frame), 1 frame(s)
+       7,374  src/main.c:57  buf[digits - 1 - i] = '0' + (char)(value % 10);, mostly __umodsi3 x8
+       3,660  src/main.c:62  VDP_drawTextBG(BG_A, buf, x, y);, mostly VDP_setTileMapDataRowEx.constprop.0 x2
+       3,459  src/main.c:178  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,810  src/main.c:58  value /= 10;, mostly __udivsi3 x6

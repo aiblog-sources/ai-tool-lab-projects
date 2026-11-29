@@ -1,0 +1,25 @@
+{
+ "tag": "redraw-spike-opus-r2",
+ "scene": "redraw",
+ "cond": "spike",
+ "model": "claude-opus-5-5",
+ "rep": 2,
+ "builds": true,
+ "build_rounds": 1,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 74249,
+ "median_busy": 53062,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 2,
+ "cost_usd": 0.1723,
+ "claude_wall_s": 65.2,
+ "output_tokens": 7308
+}

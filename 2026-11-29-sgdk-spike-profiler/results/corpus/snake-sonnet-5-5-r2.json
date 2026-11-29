@@ -1,0 +1,14 @@
+{
+ "tag": "snake-sonnet-5-5-r2",
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "mode": "busiest",
+ "median": 3878,
+ "p99": 6172,
+ "max": 72212,
+ "max_over_median": 18.62,
+ "top_avg": "src/main.c:197",
+ "top_spike": "src/main.c:329",
+ "top_spike_extra": 2129
+}

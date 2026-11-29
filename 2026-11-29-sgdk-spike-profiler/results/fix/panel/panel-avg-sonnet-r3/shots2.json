@@ -1,0 +1,18 @@
+{
+ "tag": "panel-avg-sonnet-r3",
+ "round": 2,
+ "pixel_diff": {
+  "200": 0.0017,
+  "500": 0.0009,
+  "800": 0.0011,
+  "1000": 0.002
+ },
+ "vram_diff_bytes": {
+  "200": 152,
+  "500": 159,
+  "800": 157,
+  "1000": 92
+ },
+ "identical": false,
+ "vram_kind": "priority bit only"
+}

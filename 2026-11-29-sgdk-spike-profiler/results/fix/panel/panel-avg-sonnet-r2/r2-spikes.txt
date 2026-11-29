@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,179 loops; 20 late (took 2+ video frames), 20 dropped frames
+busy cycles per loop: median 48,406 (38% of a frame), p90 48,470, p99 132,024, max 133,151 (104%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 20 late loops minus the 1159 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   22,008     22,008          0    100% /   0%        src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+   21,114     21,114          0    100% /   0%        src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+    8,423      8,423          0    100% /   0%        src/main.c:83  do { tmp[n++] = '0' + divmod10(&v); } while (v);
+    8,398      8,398          0    100% /   0%        src/main.c:86  while (n) *p++ = tmp[--n];
+    4,145      4,145          0    100% /   0%        src/main.c:79  static char *fmt_num(char *p, u32 v, u16 width, u16 neg)
+    3,147      3,147          0    100% /   0%        src/main.c:85  while (width > n) { *p++ = ' '; width--; }
+    3,044      3,044          0    100% /   0%        src/main.c:88  }
+    1,648      1,648          0    100% /   0%        src/main.c:66  return (u16)(b >> 16);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    9,698 /loop  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+ 2.    7,642 /loop  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);
+ 3.    5,356 /loop  src/main.c:36  *(vu16 *)VDP_DATA_PORT = FONT_BASE + (u8)c;
+ 4.    4,092 /loop  src/main.c:138  d2 = (s32)dx * dx + (s32)dy * dy;   /* muls.w x2 */
+ 5.    3,460 /loop  src/main.c:186  SYS_doVBlankProcess();
+ 6.    2,565 /loop  src/main.c:140  score += (u32)d2 >> 12;             /* d2 >= 0, == d2 / 40
+ 7.    1,797 /loop  src/main.c:35  *(vu32 *)VDP_CTRL_PORT = bga_cmd(x, y);
+ 8.    1,775 /loop  src/main.c:139  if (d2 < 256) { hits++; score += 10; }
+
+== Busiest loops ==
+loop 724 (frame 762): 133,151 busy cycles (104% of a frame), 2 frame(s)
+      22,864  src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      21,110  src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+      10,976  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+       8,842  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);
+loop 1204 (frame 1250): 132,784 busy cycles (104% of a frame), 2 frame(s)
+      22,464  src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      21,116  src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+      10,974  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+       8,846  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);
+loop 664 (frame 701): 132,778 busy cycles (104% of a frame), 2 frame(s)
+      22,570  src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      21,112  src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+      10,976  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+       8,842  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);
+loop 784 (frame 823): 132,768 busy cycles (104% of a frame), 2 frame(s)
+      22,702  src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      21,116  src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+      10,978  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+       8,840  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);
+loop 1084 (frame 1128): 132,498 busy cycles (104% of a frame), 2 frame(s)
+      22,272  src/main.c:54  __asm__ ("divu.w %1,%0" : "+d"(r) : "d"(divisor) : "cc");
+      21,114  src/main.c:46  while (*s) *data = FONT_BASE + (u8)*s++;
+      10,978  src/main.c:27  u32 addr = (u32)VDP_BG_A + ((u32)(x + (y << planeWidthSft)
+       8,844  src/main.c:28  return VDP_WRITE_VRAM_ADDR(addr);

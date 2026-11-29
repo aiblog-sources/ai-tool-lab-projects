@@ -1,0 +1,44 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 52,468 (41% of a frame), p90 52,600, p99 52,687, max 52,806 (41%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+       77      4,109      4,032    100% / 100%        src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   29,180 /loop  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 2.    4,036 /loop  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 3.    3,459 /loop  src/main.c:102  SYS_doVBlankProcess();
+ 4.    2,560 /loop  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+ 5.    1,831 /loop  src/main.c:65  if (d2 < 256) { hits++; score += 10; }
+ 6.    1,760 /loop  src/main.c:56  put(o->x >> 3, o->y >> 3, ' ');
+ 7.    1,600 /loop  src/main.c:58  o->y += o->vy;
+ 8.    1,359 /loop  src/main.c:57  o->x += o->vx;
+
+== Busiest loops ==
+loop 1175 (frame 1201): 52,806 busy cycles (41% of a frame), 1 frame(s)
+      29,240  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,156  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,500  src/main.c:102  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,560  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+loop 1173 (frame 1199): 52,754 busy cycles (41% of a frame), 1 frame(s)
+      29,240  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,126  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,496  src/main.c:102  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,560  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+loop 388 (frame 414): 52,722 busy cycles (41% of a frame), 1 frame(s)
+      29,252  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,122  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,450  src/main.c:102  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,560  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+loop 1204 (frame 1230): 52,710 busy cycles (41% of a frame), 1 frame(s)
+      29,216  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,084  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,502  src/main.c:102  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,560  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 
+loop 901 (frame 927): 52,706 busy cycles (41% of a frame), 1 frame(s)
+      29,240  src/main.c:24  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+       4,188  src/main.c:64  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+       3,448  src/main.c:102  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,560  src/main.c:66  score += (u32)d2 >> 12;          /* d2 >= 0, same as d2 / 

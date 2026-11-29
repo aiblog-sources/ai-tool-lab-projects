@@ -1,0 +1,47 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,205 (5% of a frame), p90 6,281, p99 6,375, max 15,011 (12%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      465        465          0     15% /   0%        src/main.c:128  sprintf(buf, "%-2u", scoreRight);
+      277        277          0     15% /   0%        src/main.c:129  VDP_drawText(buf, 23, 0);
+      275        275          0     15% /   0%        src/main.c:126  VDP_drawText(buf, 15, 0);
+      267        267          0     15% /   0%        src/main.c:125  sprintf(buf, "%2u", scoreLeft);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,621 /loop  src/main.c:343  SYS_doVBlankProcess();
+ 2.    1,428 /loop  src/main.c:299  VDP_updateSprites(3, DMA_QUEUE);
+ 3.      318 /loop  [no game line]:0  
+ 4.      118 /loop  src/main.c:296  VDP_setSpriteFull(2, FROM_FP(ballX), FROM_FP(ballY), SPRIT
+ 5.       81 /loop  src/main.c:292  VDP_setSpriteFull(0, LEFT_PAD_X, leftY, SPRITE_SIZE(1, 4),
+ 6.       69 /loop  src/main.c:294  VDP_setSpriteFull(1, RIGHT_PAD_X, rightY, SPRITE_SIZE(1, 4
+ 7.       62 /loop  src/main.c:205  if (ballVX > 0)
+ 8.       39 /loop  src/main.c:193  if (pad & BUTTON_UP)   leftY -= PLAYER_SPEED;
+
+== Busiest loops ==
+loop 759 (frame 784): 15,011 busy cycles (12% of a frame), 1 frame(s)
+       3,607  src/main.c:343  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,098  src/main.c:128  sprintf(buf, "%-2u", scoreRight);, mostly sprintf x1
+       1,844  src/main.c:129  VDP_drawText(buf, 23, 0);, mostly VDP_drawText x1
+       1,836  src/main.c:126  VDP_drawText(buf, 15, 0);, mostly VDP_drawText x1
+loop 129 (frame 154): 14,985 busy cycles (12% of a frame), 1 frame(s)
+       3,607  src/main.c:343  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,098  src/main.c:128  sprintf(buf, "%-2u", scoreRight);, mostly sprintf x1
+       1,844  src/main.c:129  VDP_drawText(buf, 23, 0);, mostly VDP_drawText x1
+       1,836  src/main.c:126  VDP_drawText(buf, 15, 0);, mostly VDP_drawText x1
+loop 255 (frame 280): 14,985 busy cycles (12% of a frame), 1 frame(s)
+       3,607  src/main.c:343  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,098  src/main.c:128  sprintf(buf, "%-2u", scoreRight);, mostly sprintf x1
+       1,844  src/main.c:129  VDP_drawText(buf, 23, 0);, mostly VDP_drawText x1
+       1,836  src/main.c:126  VDP_drawText(buf, 15, 0);, mostly VDP_drawText x1
+loop 381 (frame 406): 14,985 busy cycles (12% of a frame), 1 frame(s)
+       3,607  src/main.c:343  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,098  src/main.c:128  sprintf(buf, "%-2u", scoreRight);, mostly sprintf x1
+       1,844  src/main.c:129  VDP_drawText(buf, 23, 0);, mostly VDP_drawText x1
+       1,836  src/main.c:126  VDP_drawText(buf, 15, 0);, mostly VDP_drawText x1
+loop 507 (frame 532): 14,985 busy cycles (12% of a frame), 1 frame(s)
+       3,607  src/main.c:343  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,098  src/main.c:128  sprintf(buf, "%-2u", scoreRight);, mostly sprintf x1
+       1,844  src/main.c:129  VDP_drawText(buf, 23, 0);, mostly VDP_drawText x1
+       1,836  src/main.c:126  VDP_drawText(buf, 15, 0);, mostly VDP_drawText x1

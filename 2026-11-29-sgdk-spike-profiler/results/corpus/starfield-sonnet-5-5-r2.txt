@@ -1,0 +1,44 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 15,246 (12% of a frame), p90 15,412, p99 15,545, max 15,677 (12%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+      226        260         35    100% /  27%        src/main.c:91  s->x = SCREEN_W + (random() & 15);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    4,819 /loop  src/main.c:157  SYS_doVBlankProcess();
+ 2.    3,087 /loop  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+ 3.    2,328 /loop  src/main.c:88  s->x -= s->speed;
+ 4.    2,157 /loop  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)
+ 5.    1,279 /loop  src/main.c:89  if (s->x < -8)
+ 6.      964 /loop  src/main.c:156  VDP_updateSprites(NUM_SPRITES, DMA_QUEUE);
+ 7.      317 /loop  [no game line]:0  
+ 8.       69 /loop  src/main.c:111  VDP_setSpritePosition(SHIP_SPRITE, shipX, shipY);
+
+== Busiest loops ==
+loop 319 (frame 345): 15,677 busy cycles (12% of a frame), 1 frame(s)
+       4,857  src/main.c:157  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,164  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+       2,280  src/main.c:88  s->x -= s->speed;
+       2,158  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)
+loop 646 (frame 672): 15,668 busy cycles (12% of a frame), 1 frame(s)
+       4,860  src/main.c:157  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,152  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+       2,282  src/main.c:88  s->x -= s->speed;
+       2,170  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)
+loop 205 (frame 231): 15,623 busy cycles (12% of a frame), 1 frame(s)
+       4,803  src/main.c:157  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,174  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+       2,280  src/main.c:88  s->x -= s->speed;
+       2,148  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)
+loop 771 (frame 797): 15,611 busy cycles (12% of a frame), 1 frame(s)
+       4,803  src/main.c:157  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,134  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+       2,282  src/main.c:88  s->x -= s->speed;
+       2,188  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)
+loop 829 (frame 855): 15,611 busy cycles (12% of a frame), 1 frame(s)
+       4,805  src/main.c:157  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,172  src/main.c:93  VDP_setSpritePosition(STAR_SPRITE0 + i, s->x, s->y);
+       2,282  src/main.c:88  s->x -= s->speed;
+       2,150  src/main.c:84  for (u16 i = 0; i < NUM_STARS; i++)

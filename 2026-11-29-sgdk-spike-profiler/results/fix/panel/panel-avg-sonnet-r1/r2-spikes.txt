@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 44,822 (35% of a frame), p90 44,888, p99 83,484, max 84,036 (66%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    4,105      4,105          0     33% /   0%        src/main.c:71  while (*s) *data = base + (u8)(*s++);
+    1,187      1,187          0     33% /   0%        src/main.c:144  for (i = 0; i < n; i++) *p++ = buf[i];
+    1,039      1,039          0     33% /   0%        src/main.c:139  buf[n++] = frac125[r][0]; buf[n++] = frac125[r][1]; buf[n+
+      870        870          0     33% /   0%        src/main.c:114  {
+      740        740          0     33% /   0%        src/main.c:146  }
+      522      9,415      8,894    100% / 100%        src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+      480      9,754      9,274    100% / 100%        src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      424        424          0     33% /   0%        src/main.c:83  while (v >= pw) { v -= pw; d++; }
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    9,298 /loop  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+ 2.    8,920 /loop  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+ 3.    4,410 /loop  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+ 4.    3,512 /loop  src/main.c:62  *(vu16 *)VDP_DATA_PORT = fontBase + (u8)c;
+ 5.    3,460 /loop  src/main.c:244  SYS_doVBlankProcess();
+ 6.    2,561 /loop  src/main.c:194  score += (u32)d2 >> 12;     /* d2 >= 0, same as d2 / 4096 
+ 7.    1,795 /loop  src/main.c:184  put(o->x >> 3, o->y >> 3, ' ');
+ 8.    1,777 /loop  src/main.c:193  if (d2 < 256) { hits++; score += 10; }
+
+== Busiest loops ==
+loop 1084 (frame 1110): 84,036 busy cycles (66% of a frame), 1 frame(s)
+      12,316  src/main.c:71  while (*s) *data = base + (u8)(*s++);
+      10,726  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      10,450  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+       4,362  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1144 (frame 1170): 84,012 busy cycles (66% of a frame), 1 frame(s)
+      12,316  src/main.c:71  while (*s) *data = base + (u8)(*s++);
+      10,724  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      10,450  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+       4,364  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 604 (frame 630): 83,976 busy cycles (66% of a frame), 1 frame(s)
+      12,316  src/main.c:71  while (*s) *data = base + (u8)(*s++);
+      10,708  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      10,462  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+       4,432  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1204 (frame 1230): 83,958 busy cycles (66% of a frame), 1 frame(s)
+      12,316  src/main.c:71  while (*s) *data = base + (u8)(*s++);
+      10,712  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      10,458  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+       4,428  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;
+loop 1024 (frame 1050): 83,902 busy cycles (66% of a frame), 1 frame(s)
+      12,316  src/main.c:71  while (*s) *data = base + (u8)(*s++);
+      10,702  src/main.c:56  *(vu32 *)VDP_CTRL_PORT = VDP_WRITE_VRAM_ADDR((u32)addr);
+      10,450  src/main.c:55  const u16 addr = bgaAddr + ((((y & phMask) << pwShift) + (
+       4,384  src/main.c:192  d2 = (s32)dx * (s32)dx + (s32)dy * (s32)dy;

@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 6,494 (5% of a frame), p90 8,414, p99 12,332, max 24,438 (19%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    1,831      1,833          2     70% /   0%        src/main.c:191  col = (x - BRICK_X0 * 8) / (BRICK_W_TILES * 8);
+      291        291          0     13% /   0%        src/main.c:161  VDP_drawText(buf, 7, 0);
+      290        290          0     13% /   0%        src/main.c:163  VDP_drawText("LIVES", 28, 0);
+      289        289          0     13% /   0%        src/main.c:159  VDP_drawText("SCORE", 1, 0);
+      239        239          0     70% /   0%        src/main.c:195  if (!bricks[row][col]) return FALSE;
+      234        234          0     13% /   0%        src/main.c:165  VDP_drawText(buf, 34, 0);
+      171        361        190     95% /  44%        src/main.c:185  static bool hitBrickPoint(s16 x, s16 y)
+      161        419        257     95% /  80%        src/main.c:189  if (x < BRICK_X0 * 8 || y < BRICK_Y0 * 8) return FALSE;
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    3,590 /loop  src/main.c:443  SYS_doVBlankProcess();
+ 2.      950 /loop  src/main.c:441  VDP_updateSprites(2, DMA_QUEUE);
+ 3.      318 /loop  [no game line]:0  
+ 4.      265 /loop  src/main.c:189  if (x < BRICK_X0 * 8 || y < BRICK_Y0 * 8) return FALSE;
+ 5.      198 /loop  src/main.c:185  static bool hitBrickPoint(s16 x, s16 y)
+ 6.      156 /loop  src/main.c:303  if (hitBricks(nx >> 8, ballY >> 8)) ballVX = -ballVX;
+ 7.      156 /loop  src/main.c:210  {
+ 8.      148 /loop  src/main.c:439  VDP_setSpritePosition(0, ballX >> 8, ballY >> 8);
+
+== Busiest loops ==
+loop 967 (frame 992): 24,438 busy cycles (19% of a frame), 1 frame(s)
+       5,218  src/main.c:191  col = (x - BRICK_X0 * 8) / (BRICK_W_TILES * 8);, mostly __divsi3 x8
+       3,578  src/main.c:443  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,180  src/main.c:161  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,172  src/main.c:159  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1
+loop 464 (frame 489): 23,056 busy cycles (18% of a frame), 1 frame(s)
+       3,580  src/main.c:443  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,084  src/main.c:146  VDP_drawText(s, (40 - len) / 2, row);, mostly VDP_drawText x1
+       2,178  src/main.c:161  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,172  src/main.c:163  VDP_drawText("LIVES", 28, 0);, mostly VDP_drawText x1
+loop 1075 (frame 1100): 23,050 busy cycles (18% of a frame), 1 frame(s)
+       3,580  src/main.c:443  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       3,084  src/main.c:146  VDP_drawText(s, (40 - len) / 2, row);, mostly VDP_drawText x1
+       2,178  src/main.c:161  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,172  src/main.c:163  VDP_drawText("LIVES", 28, 0);, mostly VDP_drawText x1
+loop 255 (frame 280): 22,577 busy cycles (18% of a frame), 1 frame(s)
+       3,900  src/main.c:191  col = (x - BRICK_X0 * 8) / (BRICK_W_TILES * 8);, mostly __divsi3 x6
+       3,637  src/main.c:443  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,178  src/main.c:161  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,172  src/main.c:163  VDP_drawText("LIVES", 28, 0);, mostly VDP_drawText x1
+loop 287 (frame 312): 21,312 busy cycles (17% of a frame), 1 frame(s)
+       3,578  src/main.c:443  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,602  src/main.c:191  col = (x - BRICK_X0 * 8) / (BRICK_W_TILES * 8);, mostly __divsi3 x4
+       2,180  src/main.c:161  VDP_drawText(buf, 7, 0);, mostly VDP_drawText x1
+       2,172  src/main.c:159  VDP_drawText("SCORE", 1, 0);, mostly VDP_drawText x1

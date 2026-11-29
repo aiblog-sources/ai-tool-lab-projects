@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,160 loops; 39 late (took 2+ video frames), 39 dropped frames
+busy cycles per loop: median 74,666 (58% of a frame), p90 75,404, p99 141,930, max 147,908 (116%); budget 128,005
+
+== Lines that make loops late: mean cycles in the 39 late loops minus the 1121 on-time ones ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+   29,172     29,172          0    100% /   0%        src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+   14,582     35,164     20,581    100% / 100%        src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+    4,819      4,819          0    100% /   0%        src/main.c:91  order[j + 1] = order[j];
+    4,799      4,799          0    100% /   0%        src/main.c:81  skey[i] = (((s32)o->y * W + o->x) << 6) | i;
+    3,984      3,984          0    100% /   0%        src/main.c:100  put(o->x >> 3, o->y >> 3, o->ch);
+    1,653      1,653          0    100% /   0%        src/main.c:87  s32 k = skey[cur];
+    1,456      1,456          0    100% /   0%        src/main.c:78  for (i = 0; i < NOBJ; i++)
+    1,191      1,191          0    100% /   0%        src/main.c:97  for (i = 0; i < NOBJ; i++)
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.   25,429 /loop  src/main.c:64  d2 = dx * dx + dy * dy;
+ 2.   21,072 /loop  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+ 3.   10,622 /loop  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+ 4.    3,465 /loop  src/main.c:117  SYS_doVBlankProcess();
+ 5.    2,605 /loop  src/main.c:66  score += d2 / 4096;
+ 6.    1,797 /loop  src/main.c:65  if (d2 < 256) { hits++; score += 10; }
+ 7.    1,601 /loop  src/main.c:59  o->y += o->vy;
+ 8.    1,302 /loop  src/main.c:58  o->x += o->vx;
+
+== Busiest loops ==
+loop 941 (frame 998): 147,908 busy cycles (116% of a frame), 2 frame(s)
+      35,120  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      34,898  src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+      26,138  src/main.c:64  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      10,628  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+loop 161 (frame 192): 147,690 busy cycles (115% of a frame), 2 frame(s)
+      35,188  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      34,594  src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+      26,300  src/main.c:64  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      10,630  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+loop 551 (frame 595): 146,197 busy cycles (114% of a frame), 2 frame(s)
+      35,172  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      34,802  src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+      24,492  src/main.c:64  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      10,616  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+loop 101 (frame 130): 145,082 busy cycles (113% of a frame), 2 frame(s)
+      35,176  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      32,710  src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+      25,846  src/main.c:64  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      10,630  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');
+loop 491 (frame 533): 145,076 busy cycles (113% of a frame), 2 frame(s)
+      35,118  src/main.c:25  VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(PAL0, 0, 0, 0, TILE_
+      32,678  src/main.c:89  while (j >= 0 && skey[order[j]] > k)
+      25,876  src/main.c:64  d2 = dx * dx + dy * dy;, mostly __mulsi3 x80
+      10,614  src/main.c:57  put(o->x >> 3, o->y >> 3, ' ');

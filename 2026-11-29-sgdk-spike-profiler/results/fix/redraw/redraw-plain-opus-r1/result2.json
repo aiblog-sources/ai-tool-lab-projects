@@ -1,0 +1,26 @@
+{
+ "tag": "redraw-plain-opus-r1",
+ "scene": "redraw",
+ "cond": "plain",
+ "model": "claude-opus-5-5",
+ "rep": 1,
+ "round": 2,
+ "builds": true,
+ "build_rounds": 0,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 104266,
+ "median_busy": 62666,
+ "state": {
+  "200": 28895,
+  "500": 73842,
+  "800": 125091,
+  "1000": 154907
+ },
+ "same_state": true,
+ "calls": 1,
+ "cost_usd": 0.0896,
+ "claude_wall_s": 31.3,
+ "output_tokens": 3478
+}
