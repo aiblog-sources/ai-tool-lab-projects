@@ -1,0 +1,5 @@
+model	task	background_cpu_pct	minutes
+Qwen 3.5 0.8B	boolq	20	41.4
+Qwen 3.5 0.8B	banking77	20	36.1
+Qwen 3.5 2B	boolq	19	7.1
+Qwen 3.5 2B	banking77	19	32.2
