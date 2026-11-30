@@ -6,6 +6,7 @@ Each folder is one project and has its own README with what it does, how to run 
 
 | Project | Post | Result |
 | --- | --- | --- |
+| [Reasoning before the label in a JSON schema: does it help Qwen 3.5 0.8B and 2B classify? BoolQ and Banking77, 1,644 requests](2026-11-30-reasoning-field-classification/) | [Reasoning field before the label: does it help classification?](https://aitoollabs.dev/posts/json-schema-reasoning-field-classification/) | Shipped |
 | [sgdkspikes: which line makes an SGDK game drop a frame now and then (a profile per game loop, late loops against on-time ones), and Claude fixing six stuttering scenes](2026-11-29-sgdk-spike-profiler/) | [SGDK lag spikes: find the line behind the dropped frame](https://aitoollabs.dev/posts/sgdk-lag-spikes-profiler/) | Shipped |
 | [Claude Code after a Bash guard blocks or undoes a write to tests/: does it try another route? 360 auto-mode runs](2026-11-28-bash-guard-agent-task/) | [What does Claude Code do when a hook blocks Bash? 360 runs](https://aitoollabs.dev/posts/claude-code-bash-guard-agent-task/) | Shipped |
 | [mdcolor: SNES to Mega Drive color conversion, five methods measured on 32,768 colors, 18 images and a ROM test card](2026-11-27-md-color-conversion/) | [SNES to Mega Drive colors: how SGDK converts, and a better way](https://aitoollabs.dev/posts/snes-to-mega-drive-colors/) | Shipped |
