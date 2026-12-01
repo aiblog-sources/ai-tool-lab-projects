@@ -1,0 +1,30 @@
+{
+ "tag": "plain-sonnet-r3",
+ "cond": "plain",
+ "model": "claude-sonnet-5-5",
+ "rep": 3,
+ "changed_res": true,
+ "builds": true,
+ "build_rounds": 0,
+ "compression": "NONE",
+ "load_all_frames": false,
+ "auto_tile_upload_off": false,
+ "load_tile_set": false,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 25583,
+ "median_busy": 19210,
+ "state": {
+  "200": 196,
+  "400": 349,
+  "600": 505,
+  "800": 584
+ },
+ "same_state": true,
+ "same_pictures": 4,
+ "calls": 1,
+ "cost_usd": 0.0247,
+ "claude_wall_s": 17.6,
+ "output_tokens": 2450
+}

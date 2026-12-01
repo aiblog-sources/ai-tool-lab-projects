@@ -1,0 +1,51 @@
+== Game loops (sgdkspikes: mdspikes, one record per game loop) ==
+1,199 loops; 0 late (took 2+ video frames), 0 dropped frames
+busy cycles per loop: median 19,609 (15% of a frame), p90 24,159, p99 26,840, max 26,980 (21%); budget 128,005
+
+== No late loops. Lines that make the busiest 60 loops (5%) busy: mean there minus the other 1139 ==
+    extra  in spikes  elsewhere  ran in spikes / elsewhere  line
+    1,805      9,778      7,972    100% / 100%        src/main.c:93  SPR_update();
+    1,766      2,054        289    100% /  14%        src/main.c:72  VDP_drawText(buf, 7, 1);
+    1,674      1,948        274    100% /  14%        src/main.c:71  VDP_drawText("SCORE", 1, 1);
+      789        915        126    100% /  14%        src/main.c:70  intToStr(score, buf, 6);
+      559      5,505      4,945    100% / 100%        src/main.c:94  SYS_doVBlankProcess();
+      185      1,315      1,130    100% /  99%        src/main.c:55  if (abs(ax) < 24 && abs(ay) < 24)
+      111        875        765    100% / 100%        src/main.c:51  for (u16 j = i + 1; j < count; j++)
+       76        842        767    100% / 100%        src/main.c:43  SPR_setPosition(b->spr, b->x, b->y);
+
+== Same lines on a whole-run average (what a plain profile ranks first) ==
+ 1.    8,063 /loop  src/main.c:93  SPR_update();
+ 2.    4,973 /loop  src/main.c:94  SYS_doVBlankProcess();
+ 3.    1,139 /loop  src/main.c:55  if (abs(ax) < 24 && abs(ay) < 24)
+ 4.      770 /loop  src/main.c:43  SPR_setPosition(b->spr, b->x, b->y);
+ 5.      770 /loop  src/main.c:51  for (u16 j = i + 1; j < count; j++)
+ 6.      449 /loop  src/main.c:53  const s16 ax = beetles[i].x - beetles[j].x;
+ 7.      447 /loop  src/main.c:44  SPR_setHFlip(b->spr, b->dx > 0);
+ 8.      444 /loop  src/main.c:31  b->x += b->dx;
+
+== Busiest loops ==
+loop 1001 (frame 1026): 26,980 busy cycles (21% of a frame), 1 frame(s)
+       9,800  src/main.c:93  SPR_update();, mostly SPR_update x1
+       5,764  src/main.c:94  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,056  src/main.c:72  VDP_drawText(buf, 7, 1);, mostly VDP_drawText x1
+       1,948  src/main.c:71  VDP_drawText("SCORE", 1, 1);, mostly VDP_drawText x1
+loop 377 (frame 402): 26,962 busy cycles (21% of a frame), 1 frame(s)
+       9,828  src/main.c:93  SPR_update();, mostly SPR_update x1
+       5,766  src/main.c:94  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,052  src/main.c:72  VDP_drawText(buf, 7, 1);, mostly VDP_drawText x1
+       1,948  src/main.c:71  VDP_drawText("SCORE", 1, 1);, mostly VDP_drawText x1
+loop 863 (frame 888): 26,933 busy cycles (21% of a frame), 1 frame(s)
+       9,758  src/main.c:93  SPR_update();, mostly SPR_update x1
+       5,817  src/main.c:94  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,052  src/main.c:72  VDP_drawText(buf, 7, 1);, mostly VDP_drawText x1
+       1,948  src/main.c:71  VDP_drawText("SCORE", 1, 1);, mostly VDP_drawText x1
+loop 599 (frame 624): 26,931 busy cycles (21% of a frame), 1 frame(s)
+       9,810  src/main.c:93  SPR_update();, mostly SPR_update x1
+       5,817  src/main.c:94  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,056  src/main.c:72  VDP_drawText(buf, 7, 1);, mostly VDP_drawText x1
+       1,948  src/main.c:71  VDP_drawText("SCORE", 1, 1);, mostly VDP_drawText x1
+loop 1007 (frame 1032): 26,906 busy cycles (21% of a frame), 1 frame(s)
+       9,748  src/main.c:93  SPR_update();, mostly SPR_update x1
+       5,768  src/main.c:94  SYS_doVBlankProcess();, mostly SYS_doVBlankProcessEx.constprop.0.isra.0 x1
+       2,056  src/main.c:72  VDP_drawText(buf, 7, 1);, mostly VDP_drawText x1
+       1,948  src/main.c:71  VDP_drawText("SCORE", 1, 1);, mostly VDP_drawText x1

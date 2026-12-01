@@ -1,0 +1,2 @@
+[01m[Ksrc/main.c:39:57:[m[K [01;31m[Kerror: [m[K'[01m[KSPR_FLAG_AUTO_SPRITE_ALLOC[m[K' undeclared (first use in this function); did you mean '[01m[KSPR_FLAG_AUTO_VRAM_ALLOC[m[K'?
+make: *** [/sgdk/makefile.gen:213: out/src/main.o] Error 1

@@ -1,0 +1,30 @@
+{
+ "tag": "conly-spike-sonnet-r1",
+ "cond": "conly-spike",
+ "model": "claude-sonnet-5-5",
+ "rep": 1,
+ "changed_res": false,
+ "builds": true,
+ "build_rounds": 0,
+ "compression": "BEST",
+ "load_all_frames": true,
+ "auto_tile_upload_off": false,
+ "load_tile_set": false,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 25979,
+ "median_busy": 19997,
+ "state": {
+  "200": 196,
+  "400": 349,
+  "600": 505,
+  "800": 584
+ },
+ "same_state": true,
+ "same_pictures": 4,
+ "calls": 1,
+ "cost_usd": 0.0583,
+ "claude_wall_s": 29.4,
+ "output_tokens": 4304
+}

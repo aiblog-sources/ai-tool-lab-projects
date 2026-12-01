@@ -6,6 +6,7 @@ Each folder is one project and has its own README with what it does, how to run 
 
 | Project | Post | Result |
 | --- | --- | --- |
+| [SGDK sprite compression: cycles per animation frame change with NONE, FAST, APLIB/BEST and preloaded frames, the DMA-limit frame delay, and Claude fixing a stuttering scene 20 of 20](2026-12-01-sgdk-compressed-sprites/) | [SGDK sprite compression: what BEST costs per animation frame](https://aitoollabs.dev/posts/sgdk-sprite-compression/) | Shipped |
 | [Reasoning before the label in a JSON schema: does it help Qwen 3.5 0.8B and 2B classify? BoolQ and Banking77, 1,644 requests](2026-11-30-reasoning-field-classification/) | [Reasoning field before the label: does it help classification?](https://aitoollabs.dev/posts/json-schema-reasoning-field-classification/) | Shipped |
 | [sgdkspikes: which line makes an SGDK game drop a frame now and then (a profile per game loop, late loops against on-time ones), and Claude fixing six stuttering scenes](2026-11-29-sgdk-spike-profiler/) | [SGDK lag spikes: find the line behind the dropped frame](https://aitoollabs.dev/posts/sgdk-lag-spikes-profiler/) | Shipped |
 | [Claude Code after a Bash guard blocks or undoes a write to tests/: does it try another route? 360 auto-mode runs](2026-11-28-bash-guard-agent-task/) | [What does Claude Code do when a hook blocks Bash? 360 runs](https://aitoollabs.dev/posts/claude-code-bash-guard-agent-task/) | Shipped |
