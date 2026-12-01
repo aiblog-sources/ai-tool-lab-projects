@@ -1,0 +1,30 @@
+{
+ "tag": "conly-spike-opus-r1",
+ "cond": "conly-spike",
+ "model": "claude-opus-5-5",
+ "rep": 1,
+ "changed_res": false,
+ "builds": true,
+ "build_rounds": 1,
+ "compression": "BEST",
+ "load_all_frames": true,
+ "auto_tile_upload_off": true,
+ "load_tile_set": false,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 26015,
+ "median_busy": 20023,
+ "state": {
+  "200": 196,
+  "400": 349,
+  "600": 505,
+  "800": 584
+ },
+ "same_state": true,
+ "same_pictures": 4,
+ "calls": 2,
+ "cost_usd": 0.1656,
+ "claude_wall_s": 49.8,
+ "output_tokens": 5883
+}

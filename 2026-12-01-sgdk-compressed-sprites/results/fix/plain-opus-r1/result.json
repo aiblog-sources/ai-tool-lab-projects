@@ -1,0 +1,30 @@
+{
+ "tag": "plain-opus-r1",
+ "cond": "plain",
+ "model": "claude-opus-5-5",
+ "rep": 1,
+ "changed_res": true,
+ "builds": true,
+ "build_rounds": 0,
+ "compression": "NONE",
+ "load_all_frames": false,
+ "auto_tile_upload_off": false,
+ "load_tile_set": false,
+ "loops": 1199,
+ "late": 0,
+ "dropped": 0,
+ "max_busy": 26980,
+ "median_busy": 19609,
+ "state": {
+  "200": 196,
+  "400": 349,
+  "600": 505,
+  "800": 584
+ },
+ "same_state": true,
+ "same_pictures": 4,
+ "calls": 1,
+ "cost_usd": 0.0469,
+ "claude_wall_s": 21.8,
+ "output_tokens": 2326
+}
