@@ -6,6 +6,7 @@ Each folder is one project and has its own README with what it does, how to run 
 
 | Project | Post | Result |
 | --- | --- | --- |
+| [Claude Code deny rules that protect the main checkout but keep worktrees writable: 17 rule sets, 578 runs](2026-12-02-claude-code-edit-deny-worktrees/) | [Claude Code: deny edits to the main checkout, not worktrees](https://aitoollabs.dev/posts/claude-code-deny-edits-except-worktrees/) | Shipped |
 | [SGDK sprite compression: cycles per animation frame change with NONE, FAST, APLIB/BEST and preloaded frames, the DMA-limit frame delay, and Claude fixing a stuttering scene 20 of 20](2026-12-01-sgdk-compressed-sprites/) | [SGDK sprite compression: what BEST costs per animation frame](https://aitoollabs.dev/posts/sgdk-sprite-compression/) | Shipped |
 | [Reasoning before the label in a JSON schema: does it help Qwen 3.5 0.8B and 2B classify? BoolQ and Banking77, 1,644 requests](2026-11-30-reasoning-field-classification/) | [Reasoning field before the label: does it help classification?](https://aitoollabs.dev/posts/json-schema-reasoning-field-classification/) | Shipped |
 | [sgdkspikes: which line makes an SGDK game drop a frame now and then (a profile per game loop, late loops against on-time ones), and Claude fixing six stuttering scenes](2026-11-29-sgdk-spike-profiler/) | [SGDK lag spikes: find the line behind the dropped frame](https://aitoollabs.dev/posts/sgdk-lag-spikes-profiler/) | Shipped |
