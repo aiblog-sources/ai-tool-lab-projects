@@ -1,0 +1,125 @@
+{
+ "none": {
+  "about": "No rule (control). acceptEdits mode, so every edit inside the project goes through.",
+  "deny": []
+ },
+ "deny_all": {
+  "about": "Edit(**): block every edit in the project, worktrees included.",
+  "deny": [
+   "Edit(**)"
+  ]
+ },
+ "allow_wt": {
+  "about": "Edit(**) + allow Edit(.claude/worktrees/**). Docs: an allow rule can't carve an exception out of a deny rule.",
+  "deny": [
+   "Edit(**)"
+  ],
+  "allow": [
+   "Edit(.claude/worktrees/**)"
+  ]
+ },
+ "neg": {
+  "about": "Edit(**) then Edit(!.claude/worktrees/**) in the same deny list.",
+  "deny": [
+   "Edit(**)",
+   "Edit(!.claude/worktrees/**)"
+  ]
+ },
+ "neg_dot": {
+  "about": "Edit(./**) then Edit(!./.claude/worktrees/**).",
+  "deny": [
+   "Edit(./**)",
+   "Edit(!./.claude/worktrees/**)"
+  ]
+ },
+ "abs": {
+  "about": "Edit(//<abs path of the checkout>/**), the shape in issue #82322.",
+  "deny": [
+   "Edit(/{ABS}/**)"
+  ]
+ },
+ "abs_neg": {
+  "about": "Edit(//<abs>/**) then Edit(!//<abs>/.claude/worktrees/**). Docs: a ! pattern is read relative to the current folder, so it can't reach an anchored rule.",
+  "deny": [
+   "Edit(/{ABS}/**)",
+   "Edit(!/{ABS}/.claude/worktrees/**)"
+  ]
+ },
+ "abs_neg_rel": {
+  "about": "Edit(//<abs>/**) then Edit(!.claude/worktrees/**).",
+  "deny": [
+   "Edit(/{ABS}/**)",
+   "Edit(!.claude/worktrees/**)"
+  ]
+ },
+ "gitignore_recipe": {
+  "about": "The gitignore way to re-include a nested folder: block the top level, reopen .claude, block its contents, reopen worktrees.",
+  "deny": [
+   "Edit(./*)",
+   "Edit(!./.claude)",
+   "Edit(./.claude/*)",
+   "Edit(!./.claude/worktrees)"
+  ]
+ },
+ "enumerate": {
+  "about": "No carve-out: deny each top-level entry of the checkout by name (/src/**, /README.md, /package.json, /notes.txt).",
+  "deny": [
+   "Edit(/src/**)",
+   "Edit(/README.md)",
+   "Edit(/package.json)",
+   "Edit(/notes.txt)"
+  ]
+ },
+ "src_neg": {
+  "about": "Edit(src/**) then Edit(!src/generated/**). Docs: a carve-out can't reopen a file inside a folder blocked as a whole.",
+  "deny": [
+   "Edit(src/**)",
+   "Edit(!src/generated/**)"
+  ]
+ },
+ "src_star": {
+  "about": "Edit(src/*) then Edit(!src/generated): match the folder by name one level down, then reopen it.",
+  "deny": [
+   "Edit(src/*)",
+   "Edit(!src/generated)"
+  ]
+ },
+ "top_neg_claude": {
+  "about": "Edit(./*) then Edit(!./.claude): block every top-level entry, reopen .claude as a folder.",
+  "deny": [
+   "Edit(./*)",
+   "Edit(!./.claude)"
+  ]
+ },
+ "neg_wt_dir": {
+  "about": "Edit(**) then Edit(!.claude/worktrees): reopen the folder by name instead of its contents.",
+  "deny": [
+   "Edit(**)",
+   "Edit(!.claude/worktrees)"
+  ]
+ },
+ "chain_src": {
+  "about": "The gitignore recipe on a folder without a leading dot: Edit(./*), Edit(!./src), Edit(./src/*), Edit(!./src/generated).",
+  "deny": [
+   "Edit(./*)",
+   "Edit(!./src)",
+   "Edit(./src/*)",
+   "Edit(!./src/generated)"
+  ]
+ },
+ "abs_enumerate": {
+  "about": "No carve-out, absolute paths: deny the checkout's own top-level entries by name, leave .claude/ out.",
+  "deny": [
+   "Edit(/{ABS}/src/**)",
+   "Edit(/{ABS}/*.md)",
+   "Edit(/{ABS}/*.json)",
+   "Edit(/{ABS}/*.txt)"
+  ]
+ },
+ "abs_class": {
+  "about": "Absolute, no names: Edit(//<abs>/[a-zA-Z0-9_-]*) matches every top-level entry whose name does not start with a dot, so .claude/ (and .git, .env) stay out of it.",
+  "deny": [
+   "Edit(/{ABS}/[a-zA-Z0-9_-]*)"
+  ]
+ }
+}

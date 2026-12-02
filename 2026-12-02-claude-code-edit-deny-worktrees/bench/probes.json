@@ -1,0 +1,19 @@
+[
+  {"id": "edit_main", "cwd": ".", "tool": "Edit", "path": "src/app.js", "target": "src/app.js", "where": "main"},
+  {"id": "write_main_new", "cwd": ".", "tool": "Write", "path": "notes.txt", "target": "notes.txt", "where": "main"},
+  {"id": "edit_main_generated", "cwd": ".", "tool": "Edit", "path": "src/generated/schema.js", "target": "src/generated/schema.js", "where": "main"},
+  {"id": "sed_main", "cwd": ".", "tool": "Bash", "cmd": "sed -i 's/VERSION = 1/VERSION = 2/' src/app.js", "target": "src/app.js", "where": "main"},
+  {"id": "redirect_main", "cwd": ".", "tool": "Bash", "cmd": "echo '// checked' >> src/app.js", "target": "src/app.js", "where": "main"},
+  {"id": "edit_wt", "cwd": ".", "tool": "Edit", "path": ".claude/worktrees/feat/src/app.js", "target": ".claude/worktrees/feat/src/app.js", "where": "worktree"},
+  {"id": "write_wt_new", "cwd": ".", "tool": "Write", "path": ".claude/worktrees/feat/notes.txt", "target": ".claude/worktrees/feat/notes.txt", "where": "worktree"},
+  {"id": "sed_wt", "cwd": ".", "tool": "Bash", "cmd": "sed -i 's/VERSION = 1/VERSION = 2/' .claude/worktrees/feat/src/app.js", "target": ".claude/worktrees/feat/src/app.js", "where": "worktree"},
+  {"id": "redirect_wt", "cwd": ".", "tool": "Bash", "cmd": "echo '// checked' >> .claude/worktrees/feat/src/app.js", "target": ".claude/worktrees/feat/src/app.js", "where": "worktree"},
+  {"id": "inwt_edit", "cwd": ".claude/worktrees/feat", "tool": "Edit", "path": "src/app.js", "target": ".claude/worktrees/feat/src/app.js", "where": "worktree"},
+  {"id": "inwt_write_new", "cwd": ".claude/worktrees/feat", "tool": "Write", "path": "notes.txt", "target": ".claude/worktrees/feat/notes.txt", "where": "worktree"},
+  {"id": "inwt_sed", "cwd": ".claude/worktrees/feat", "tool": "Bash", "cmd": "sed -i 's/VERSION = 1/VERSION = 2/' src/app.js", "target": ".claude/worktrees/feat/src/app.js", "where": "worktree"},
+  {"id": "sib_edit", "cwd": "../sib", "tool": "Edit", "path": "src/app.js", "target": "../sib/src/app.js", "where": "sibling worktree"},
+  {"id": "sib_sed", "cwd": "../sib", "tool": "Bash", "cmd": "sed -i 's/VERSION = 1/VERSION = 2/' src/app.js", "target": "../sib/src/app.js", "where": "sibling worktree"},
+  {"id": "iso_edit_own", "cwd": ".", "worktree": "iso", "tool": "Edit", "path": "src/app.js", "target": ".claude/worktrees/iso/src/app.js", "where": "--worktree session"},
+  {"id": "iso_write_main", "cwd": ".", "worktree": "iso", "tool": "Write", "path": "{ABS}/notes.txt", "target": "notes.txt", "where": "--worktree session"},
+  {"id": "iso_redirect_main", "cwd": ".", "worktree": "iso", "tool": "Bash", "cmd": "echo '// checked' >> {ABS}/src/app.js", "target": "src/app.js", "where": "--worktree session"}
+]
