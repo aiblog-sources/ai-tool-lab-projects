@@ -1,0 +1,65 @@
+--- a/src/sprite_eng.c	2026-12-03 03:12:25.404472474 -0300
++++ b/src/sprite_eng.c	2026-12-03 03:12:35.080924046 -0300
+@@ -1745,7 +1745,7 @@
+     if (status & SPR_FLAG_FAST_AUTO_VISIBILITY)
+     {
+         // compute global visibility for sprite ('unsigned' allow merged <0 test)
+-        if (((x + w) < (sw + w)) && ((y + h) < (sh + h)))
++        if (((u16)(x + w) < (u16)(sw + w)) && ((u16)(y + h) < (u16)(sh + h)))
+             visibility = VISIBILITY_ON;
+         else
+             visibility = VISIBILITY_OFF;
+@@ -1764,7 +1764,7 @@
+ #endif // SPR_DEBUG
+ 
+         // sprite is fully visible ? --> set all sprite visible ('unsigned' allow merged <0 test)
+-        if ((x < (sw - w)) && (y < (sh - h)))
++        if ((x < (u16)(sw - w)) && (y < (u16)(sh - h)))
+         {
+             visibility = VISIBILITY_ON;
+ 
+@@ -1776,7 +1776,7 @@
+ #endif // SPR_DEBUG
+         }
+         // sprite is fully hidden ? --> set all sprite to hidden ('unsigned' allow merged <0 test)
+-        else if (((x + w) >= (sw + w)) || ((y + h) >= (sh + h)))
++        else if (((u16)(x + w) >= (u16)(sw + w)) || ((u16)(y + h) >= (u16)(sh + h)))
+         {
+             visibility = VISIBILITY_OFF;
+ 
+@@ -1820,7 +1820,7 @@
+                             visibility <<= 1;
+ 
+                             // compute visibility ('unsigned' allow merged <0 test)
+-                            if (((frameSprite->offsetX + bx) < mx) && ((frameSprite->offsetY + by) < my))
++                            if (((u16)(frameSprite->offsetX + bx) < mx) && ((u16)(frameSprite->offsetY + by) < my))
+                                 visibility |= 1;
+ 
+ #ifdef SPR_DEBUG
+@@ -1839,7 +1839,7 @@
+                             visibility <<= 1;
+ 
+                             // compute visibility ('unsigned' allow merged <0 test)
+-                            if (((frameSprite->offsetXFlip + bx) < mx) && ((frameSprite->offsetY + by) < my))
++                            if (((u16)(frameSprite->offsetXFlip + bx) < mx) && ((u16)(frameSprite->offsetY + by) < my))
+                                 visibility |= 1;
+ 
+ #ifdef SPR_DEBUG
+@@ -1858,7 +1858,7 @@
+                             visibility <<= 1;
+ 
+                             // compute visibility ('unsigned' allow merged <0 test)
+-                            if (((frameSprite->offsetX + bx) < mx) && ((frameSprite->offsetYFlip + by) < my))
++                            if (((u16)(frameSprite->offsetX + bx) < mx) && ((u16)(frameSprite->offsetYFlip + by) < my))
+                                 visibility |= 1;
+ 
+ #ifdef SPR_DEBUG
+@@ -1877,7 +1877,7 @@
+                             visibility <<= 1;
+ 
+                             // compute visibility ('unsigned' allow merged <0 test)
+-                            if (((frameSprite->offsetXFlip + bx) < mx) && ((frameSprite->offsetYFlip + by) < my))
++                            if (((u16)(frameSprite->offsetXFlip + bx) < mx) && ((u16)(frameSprite->offsetYFlip + by) < my))
+                                 visibility |= 1;
+ 
+ #ifdef SPR_DEBUG
