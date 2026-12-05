@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "rep": 1,
+ "answers": {
+  "a": 0.5,
+  "b": 3.0,
+  "c": 6.0,
+  "d": 1.0,
+  "e": 5.0,
+  "f": 2.0,
+  "g": "yes",
+  "h_changes": "yes",
+  "h_pct": 2.0
+ },
+ "cost_usd": 0.0022377,
+ "wall_s": 20.24
+}

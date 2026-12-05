@@ -6,6 +6,7 @@ Each folder is one project and has its own README with what it does, how to run 
 
 | Project | Post | Result |
 | --- | --- | --- |
+| [SGDK sound drivers on the 68000: XGM2 1.05% idle and 1.8% per PCM channel, legacy XGM 8.87% while silent, and 6 KB of DMA a frame playing XGM2 samples 12% flat](2026-12-05-sgdk-sound-driver-cost/) | [How much 68000 time does SGDK music take? XGM2 vs XGM](https://aitoollabs.dev/posts/sgdk-sound-driver-cpu-cost/) | Shipped |
 | [Claude Code's length limits on MCP server instructions and tool descriptions: 4,096 UTF-16 units, 16,384 for tool search, and what keyword search can see](2026-12-04-mcp-instruction-limits/) | [How long can MCP server instructions be in Claude Code?](https://aitoollabs.dev/posts/claude-code-mcp-instructions-limit/) | Shipped |
 | [SGDK SPR_update cost per sprite with each visibility setting (365.5 cycles by default, 702.5 with AUTO_SLOW), and why the Docker image hides sprites at the left and top edges](2026-12-03-sgdk-spr-update-cost/) | [How many cycles does SGDK's SPR_update cost per sprite?](https://aitoollabs.dev/posts/sgdk-spr-update-cost/) | Shipped |
 | [Claude Code deny rules that protect the main checkout but keep worktrees writable: 17 rule sets, 578 runs](2026-12-02-claude-code-edit-deny-worktrees/) | [Claude Code: deny edits to the main checkout, not worktrees](https://aitoollabs.dev/posts/claude-code-deny-edits-except-worktrees/) | Shipped |

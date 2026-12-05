@@ -1,0 +1,32 @@
+{
+ "stock": {
+  "xgm2_bass": {
+   "fundamental_hz": 82.42,
+   "audio_rate": 44100
+  },
+  "xgm2_bass_dma6k": {
+   "fundamental_hz": 72.68,
+   "audio_rate": 44100
+  }
+ },
+ "rebuilt": {
+  "xgm2_bass": {
+   "fundamental_hz": 82.42,
+   "audio_rate": 44100
+  },
+  "xgm2_bass_dma6k": {
+   "fundamental_hz": 72.68,
+   "audio_rate": 44100
+  }
+ },
+ "nohalt": {
+  "xgm2_bass": {
+   "fundamental_hz": 82.33,
+   "audio_rate": 44100
+  },
+  "xgm2_bass_dma6k": {
+   "fundamental_hz": 82.51,
+   "audio_rate": 44100
+  }
+ }
+}
