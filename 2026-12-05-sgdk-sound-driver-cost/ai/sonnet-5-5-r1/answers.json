@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "rep": 1,
+ "answers": {
+  "a": 0.1,
+  "b": 0.3,
+  "c": 2.5,
+  "d": 0.5,
+  "e": 3.0,
+  "f": 1.0,
+  "g": "yes",
+  "h_changes": "no",
+  "h_pct": 0.0
+ },
+ "cost_usd": 0.03067,
+ "wall_s": 21.2
+}

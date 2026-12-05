@@ -1,0 +1,5 @@
+sgdk/
+roms/*/out/
+roms/*/res/
+__pycache__/
+roms/*/src/boot/

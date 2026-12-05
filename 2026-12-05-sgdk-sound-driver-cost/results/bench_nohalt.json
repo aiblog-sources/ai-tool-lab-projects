@@ -1,0 +1,2329 @@
+{
+ "none": {
+  "frames": 1328,
+  "spin_mean": 2781.4,
+  "spin_min": 2781,
+  "spin_max": 2782,
+  "fns": {
+   "read6Btn": 1266,
+   "JOY_update": 1106,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 591,
+   "no_bmp_task": 125,
+   "no_user_task": 124,
+   "SYS_getAndSetInterruptMaskLevel": 115,
+   "SYS_setInterruptMaskLevel": 96,
+   "flushQueue": 38,
+   "no_xgm_task": 30,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 17,
+   "_vint_dummy_callback": 16
+  },
+  "stats": [
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0018,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "none",
+   "music": false,
+   "pcm": 0,
+   "dma_bytes": 0,
+   "force_delay": false
+  },
+  "lost_cycles": 0,
+  "lost_pct_frame": 0.0
+ },
+ "none_dma6k": {
+  "frames": 1327,
+  "spin_mean": 2428,
+  "spin_min": 2428,
+  "spin_max": 2428,
+  "fns": {
+   "flushQueue": 14888,
+   "read6Btn": 1266,
+   "JOY_update": 1104,
+   "DMA_queueDmaFast": 794,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 590,
+   "no_bmp_task": 124,
+   "no_user_task": 122,
+   "SYS_getAndSetInterruptMaskLevel": 116,
+   "SYS_setInterruptMaskLevel": 96,
+   "no_xgm_task": 32,
+   "_VINT": 24,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16
+  },
+  "stats": [
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 0,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0018,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "none",
+   "music": false,
+   "pcm": 0,
+   "dma_bytes": 6144,
+   "force_delay": false
+  },
+  "lost_cycles": 15550,
+  "lost_pct_frame": 12.15
+ },
+ "xgm2_bass": {
+  "frames": 1310,
+  "spin_mean": 2699.3,
+  "spin_min": 2691,
+  "spin_max": 2707,
+  "fns": {
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1515,
+   "read6Btn": 1267,
+   "JOY_update": 1104,
+   "SYS_getAndSetInterruptMaskLevel": 361,
+   "SYS_setInterruptMaskLevel": 297,
+   "no_bmp_task": 125,
+   "no_user_task": 123,
+   "flushQueue": 39,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16,
+   "XGM2_getDMAWaitTime.constprop.0": 14,
+   "XGM2_getCPULoad.constprop.0": 14,
+   "__udivsi3": 14,
+   "XGM2_getDebugPCMRate": 10,
+   "XGM2_getDebugMissedFrames": 9,
+   "XGM2_getElapsed": 8,
+   "getAccess": 7
+  },
+  "stats": [
+   {
+    "st_load": 85,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 77,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 69,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 61,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 52,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 45,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 37,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 37,
+    "st_dmawait": 0,
+    "st_rate": 13380,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 35,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 37,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 35,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 35,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 37,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 36,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0564,
+   0.1079,
+   0.1147,
+   0.1081,
+   0.1145,
+   0.1082,
+   0.1145,
+   0.1082,
+   0.1145,
+   0.1083,
+   0.1144,
+   0.1084,
+   0.1143,
+   0.1084,
+   0.1143,
+   0.1085,
+   0.1142,
+   0.1086,
+   0.1141,
+   0.1087,
+   0.114,
+   0.1088,
+   0.114,
+   0.1088,
+   0.1139
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm2",
+   "music": false,
+   "pcm": 1,
+   "dma_bytes": 0,
+   "force_delay": false
+  },
+  "lost_cycles": 3612,
+  "lost_pct_frame": 2.82
+ },
+ "xgm2_bass_dma6k": {
+  "frames": 1309,
+  "spin_mean": 2345.9,
+  "spin_min": 2337,
+  "spin_max": 2353,
+  "fns": {
+   "flushQueue": 14888,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1514,
+   "read6Btn": 1266,
+   "JOY_update": 1105,
+   "DMA_queueDmaFast": 810,
+   "SYS_getAndSetInterruptMaskLevel": 362,
+   "SYS_setInterruptMaskLevel": 298,
+   "no_bmp_task": 125,
+   "no_user_task": 123,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16,
+   "XGM2_getCPULoad.constprop.0": 15,
+   "XGM2_getDMAWaitTime.constprop.0": 15,
+   "__udivsi3": 14,
+   "XGM2_getDebugPCMRate": 11,
+   "XGM2_getDebugMissedFrames": 9,
+   "XGM2_getElapsed": 8,
+   "getAccess": 7
+  },
+  "stats": [
+   {
+    "st_load": 86,
+    "st_dmawait": 2,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 79,
+    "st_dmawait": 4,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 73,
+    "st_dmawait": 5,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 67,
+    "st_dmawait": 6,
+    "st_rate": 13380,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 60,
+    "st_dmawait": 8,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 53,
+    "st_dmawait": 9,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 47,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13260,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 47,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 46,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 47,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 48,
+    "st_dmawait": 11,
+    "st_rate": 13320,
+    "st_missed": 0,
+    "st_playing": 1,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0526,
+   0.1084,
+   0.1145,
+   0.1084,
+   0.1145,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1145,
+   0.1084,
+   0.1145,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146,
+   0.1084,
+   0.1146
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm2",
+   "music": false,
+   "pcm": 1,
+   "dma_bytes": 6144,
+   "force_delay": false
+  },
+  "lost_cycles": 19162,
+  "lost_pct_frame": 14.97
+ },
+ "xgm2_music_pcm3": {
+  "frames": 1310,
+  "spin_mean": 2596.6,
+  "spin_min": 2558,
+  "spin_max": 2727,
+  "fns": {
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1515,
+   "read6Btn": 1267,
+   "JOY_update": 1104,
+   "SYS_getAndSetInterruptMaskLevel": 361,
+   "SYS_setInterruptMaskLevel": 297,
+   "no_bmp_task": 125,
+   "no_user_task": 123,
+   "flushQueue": 39,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16,
+   "XGM2_getCPULoad.constprop.0": 14,
+   "XGM2_getDMAWaitTime.constprop.0": 14,
+   "__udivsi3": 14,
+   "XGM2_getDebugPCMRate": 10,
+   "XGM2_getDebugMissedFrames": 9,
+   "XGM2_getElapsed": 8,
+   "getAccess": 8
+  },
+  "stats": [
+   {
+    "st_load": 97,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 17,
+    "st_playing": 263,
+    "st_elapsed": 117
+   },
+   {
+    "st_load": 96,
+    "st_dmawait": 0,
+    "st_rate": 13200,
+    "st_missed": 26,
+    "st_playing": 263,
+    "st_elapsed": 176
+   },
+   {
+    "st_load": 94,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 34,
+    "st_playing": 263,
+    "st_elapsed": 234
+   },
+   {
+    "st_load": 92,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 40,
+    "st_playing": 263,
+    "st_elapsed": 293
+   },
+   {
+    "st_load": 89,
+    "st_dmawait": 0,
+    "st_rate": 13200,
+    "st_missed": 47,
+    "st_playing": 263,
+    "st_elapsed": 355
+   },
+   {
+    "st_load": 87,
+    "st_dmawait": 0,
+    "st_rate": 13200,
+    "st_missed": 55,
+    "st_playing": 263,
+    "st_elapsed": 414
+   },
+   {
+    "st_load": 85,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 63,
+    "st_playing": 263,
+    "st_elapsed": 474
+   },
+   {
+    "st_load": 83,
+    "st_dmawait": 0,
+    "st_rate": 12960,
+    "st_missed": 70,
+    "st_playing": 263,
+    "st_elapsed": 534
+   },
+   {
+    "st_load": 82,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 79,
+    "st_playing": 263,
+    "st_elapsed": 592
+   },
+   {
+    "st_load": 81,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 86,
+    "st_playing": 263,
+    "st_elapsed": 652
+   },
+   {
+    "st_load": 81,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 94,
+    "st_playing": 263,
+    "st_elapsed": 713
+   },
+   {
+    "st_load": 80,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 100,
+    "st_playing": 263,
+    "st_elapsed": 773
+   },
+   {
+    "st_load": 80,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 108,
+    "st_playing": 263,
+    "st_elapsed": 833
+   },
+   {
+    "st_load": 80,
+    "st_dmawait": 0,
+    "st_rate": 13320,
+    "st_missed": 115,
+    "st_playing": 263,
+    "st_elapsed": 891
+   },
+   {
+    "st_load": 79,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 123,
+    "st_playing": 263,
+    "st_elapsed": 952
+   },
+   {
+    "st_load": 79,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 129,
+    "st_playing": 263,
+    "st_elapsed": 1013
+   },
+   {
+    "st_load": 79,
+    "st_dmawait": 0,
+    "st_rate": 13200,
+    "st_missed": 138,
+    "st_playing": 263,
+    "st_elapsed": 1068
+   },
+   {
+    "st_load": 80,
+    "st_dmawait": 0,
+    "st_rate": 13140,
+    "st_missed": 146,
+    "st_playing": 263,
+    "st_elapsed": 1128
+   },
+   {
+    "st_load": 80,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 154,
+    "st_playing": 263,
+    "st_elapsed": 1186
+   },
+   {
+    "st_load": 81,
+    "st_dmawait": 0,
+    "st_rate": 13200,
+    "st_missed": 161,
+    "st_playing": 263,
+    "st_elapsed": 1246
+   },
+   {
+    "st_load": 82,
+    "st_dmawait": 0,
+    "st_rate": 13260,
+    "st_missed": 166,
+    "st_playing": 263,
+    "st_elapsed": 1307
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0987,
+   0.2062,
+   0.2228,
+   0.2104,
+   0.2143,
+   0.2098,
+   0.2083,
+   0.2141,
+   0.2186,
+   0.2117,
+   0.2154,
+   0.2205,
+   0.2124,
+   0.2048,
+   0.2157,
+   0.2046,
+   0.2261,
+   0.2242,
+   0.2248,
+   0.1882,
+   0.1999,
+   0.2058,
+   0.2037,
+   0.2143,
+   0.2161
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm2",
+   "music": true,
+   "pcm": 3,
+   "dma_bytes": 0,
+   "force_delay": false
+  },
+  "lost_cycles": 8131,
+  "lost_pct_frame": 6.35
+ },
+ "xgm2_music_pcm3_dma6k": {
+  "frames": 1309,
+  "spin_mean": 2243.3,
+  "spin_min": 2222,
+  "spin_max": 2373,
+  "fns": {
+   "flushQueue": 14888,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1514,
+   "read6Btn": 1266,
+   "JOY_update": 1106,
+   "DMA_queueDmaFast": 799,
+   "SYS_getAndSetInterruptMaskLevel": 362,
+   "SYS_setInterruptMaskLevel": 298,
+   "no_bmp_task": 125,
+   "no_user_task": 123,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16,
+   "XGM2_getCPULoad.constprop.0": 15,
+   "XGM2_getDMAWaitTime.constprop.0": 14,
+   "__udivsi3": 14,
+   "XGM2_getDebugPCMRate": 11,
+   "XGM2_getDebugMissedFrames": 9,
+   "XGM2_getElapsed": 8,
+   "getAccess": 8
+  },
+  "stats": [
+   {
+    "st_load": 98,
+    "st_dmawait": 2,
+    "st_rate": 13200,
+    "st_missed": 15,
+    "st_playing": 263,
+    "st_elapsed": 112
+   },
+   {
+    "st_load": 97,
+    "st_dmawait": 3,
+    "st_rate": 13260,
+    "st_missed": 21,
+    "st_playing": 263,
+    "st_elapsed": 170
+   },
+   {
+    "st_load": 96,
+    "st_dmawait": 4,
+    "st_rate": 13380,
+    "st_missed": 29,
+    "st_playing": 263,
+    "st_elapsed": 226
+   },
+   {
+    "st_load": 96,
+    "st_dmawait": 6,
+    "st_rate": 13260,
+    "st_missed": 37,
+    "st_playing": 263,
+    "st_elapsed": 282
+   },
+   {
+    "st_load": 95,
+    "st_dmawait": 7,
+    "st_rate": 13320,
+    "st_missed": 44,
+    "st_playing": 263,
+    "st_elapsed": 339
+   },
+   {
+    "st_load": 93,
+    "st_dmawait": 9,
+    "st_rate": 13200,
+    "st_missed": 51,
+    "st_playing": 263,
+    "st_elapsed": 396
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13200,
+    "st_missed": 57,
+    "st_playing": 263,
+    "st_elapsed": 454
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13020,
+    "st_missed": 66,
+    "st_playing": 263,
+    "st_elapsed": 509
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13380,
+    "st_missed": 73,
+    "st_playing": 263,
+    "st_elapsed": 566
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13320,
+    "st_missed": 84,
+    "st_playing": 263,
+    "st_elapsed": 619
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13260,
+    "st_missed": 91,
+    "st_playing": 263,
+    "st_elapsed": 676
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13260,
+    "st_missed": 100,
+    "st_playing": 263,
+    "st_elapsed": 731
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13260,
+    "st_missed": 107,
+    "st_playing": 263,
+    "st_elapsed": 788
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13380,
+    "st_missed": 116,
+    "st_playing": 263,
+    "st_elapsed": 843
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13260,
+    "st_missed": 123,
+    "st_playing": 263,
+    "st_elapsed": 900
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13200,
+    "st_missed": 132,
+    "st_playing": 263,
+    "st_elapsed": 955
+   },
+   {
+    "st_load": 90,
+    "st_dmawait": 10,
+    "st_rate": 13380,
+    "st_missed": 140,
+    "st_playing": 263,
+    "st_elapsed": 1011
+   },
+   {
+    "st_load": 91,
+    "st_dmawait": 10,
+    "st_rate": 13200,
+    "st_missed": 149,
+    "st_playing": 263,
+    "st_elapsed": 1065
+   },
+   {
+    "st_load": 92,
+    "st_dmawait": 10,
+    "st_rate": 13440,
+    "st_missed": 156,
+    "st_playing": 263,
+    "st_elapsed": 1122
+   },
+   {
+    "st_load": 93,
+    "st_dmawait": 10,
+    "st_rate": 13200,
+    "st_missed": 165,
+    "st_playing": 263,
+    "st_elapsed": 1177
+   },
+   {
+    "st_load": 94,
+    "st_dmawait": 10,
+    "st_rate": 13260,
+    "st_missed": 173,
+    "st_playing": 263,
+    "st_elapsed": 1233
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0887,
+   0.2051,
+   0.2088,
+   0.2097,
+   0.2106,
+   0.2105,
+   0.2165,
+   0.2131,
+   0.2118,
+   0.2087,
+   0.2091,
+   0.2114,
+   0.2132,
+   0.2111,
+   0.2088,
+   0.2045,
+   0.2071,
+   0.2147,
+   0.2157,
+   0.2053,
+   0.2098,
+   0.1974,
+   0.1982,
+   0.2066,
+   0.2102
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm2",
+   "music": true,
+   "pcm": 3,
+   "dma_bytes": 6144,
+   "force_delay": false
+  },
+  "lost_cycles": 23676,
+  "lost_pct_frame": 18.5
+ },
+ "xgm_music_pcm3": {
+  "frames": 1311,
+  "spin_mean": 2520.8,
+  "spin_min": 2444,
+  "spin_max": 2739,
+  "fns": {
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1520,
+   "read6Btn": 1274,
+   "JOY_update": 1117,
+   "SYS_getAndSetInterruptMaskLevel": 360,
+   "XGM_doVBlankProcess": 298,
+   "SYS_setInterruptMaskLevel": 298,
+   "setNextXFrame": 241,
+   "no_user_task": 141,
+   "no_bmp_task": 126,
+   "flushQueue": 38,
+   "XGM_startPlayPCM.constprop.0": 37,
+   "no_xgm_task": 30,
+   "_VINT": 23,
+   "XGM_getCPULoad": 18,
+   "_vblank_dummy_callback": 17,
+   "_vint_dummy_callback": 16,
+   "Z80_loadDriver": 14,
+   "XGM_isPlaying": 11,
+   "XGM_isPlayingPCM.constprop.0": 11
+  },
+  "stats": [
+   {
+    "st_load": 65412,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65297,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65182,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65067,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64952,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64837,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64721,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64607,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64491,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64376,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64261,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64146,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64031,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63916,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63795,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63686,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 82,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65503,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65388,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65273,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65158,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0676,
+   0.1656,
+   0.2099,
+   0.208,
+   0.2145,
+   0.2198,
+   0.2142,
+   0.2137,
+   0.2146,
+   0.2127,
+   0.2114,
+   0.2172,
+   0.2093,
+   0.2123,
+   0.2035,
+   0.2131,
+   0.2073,
+   0.2112,
+   0.2115,
+   0.2108,
+   0.212,
+   0.2147,
+   0.2164,
+   0.2138,
+   0.2127
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm",
+   "music": true,
+   "pcm": 3,
+   "dma_bytes": 0,
+   "force_delay": false
+  },
+  "lost_cycles": 11466,
+  "lost_pct_frame": 8.96
+ },
+ "xgm_music_pcm3_dma6k": {
+  "frames": 1311,
+  "spin_mean": 2171.7,
+  "spin_min": 2103,
+  "spin_max": 2385,
+  "fns": {
+   "flushQueue": 14889,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 1519,
+   "read6Btn": 1279,
+   "JOY_update": 1112,
+   "DMA_queueDmaFast": 876,
+   "SYS_getAndSetInterruptMaskLevel": 364,
+   "XGM_doVBlankProcess": 299,
+   "SYS_setInterruptMaskLevel": 298,
+   "setNextXFrame": 241,
+   "no_user_task": 141,
+   "no_bmp_task": 126,
+   "XGM_startPlayPCM.constprop.0": 40,
+   "no_xgm_task": 30,
+   "_VINT": 23,
+   "XGM_getCPULoad": 19,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16,
+   "Z80_loadDriver": 15,
+   "XGM_isPlayingPCM.constprop.0": 12,
+   "XGM_isPlaying": 12
+  },
+  "stats": [
+   {
+    "st_load": 65419,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65306,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65193,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65080,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64972,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64859,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64746,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64635,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64525,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64412,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64297,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64190,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 64075,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63962,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63853,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63747,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 63635,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 34,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65457,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65344,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 65236,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 270,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0616,
+   0.1779,
+   0.2106,
+   0.2095,
+   0.2167,
+   0.2169,
+   0.2141,
+   0.2129,
+   0.2142,
+   0.2168,
+   0.215,
+   0.218,
+   0.209,
+   0.2051,
+   0.2131,
+   0.2164,
+   0.213,
+   0.2174,
+   0.2126,
+   0.2108,
+   0.2122,
+   0.215,
+   0.2193,
+   0.2125,
+   0.2098
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "xgm",
+   "music": true,
+   "pcm": 3,
+   "dma_bytes": 6144,
+   "force_delay": false
+  },
+  "lost_cycles": 26827,
+  "lost_pct_frame": 20.96
+ },
+ "pcm4_pcm3": {
+  "frames": 1311,
+  "spin_mean": 2543.1,
+  "spin_min": 2540,
+  "spin_max": 2556,
+  "fns": {
+   "read6Btn": 1360,
+   "JOY_update": 1189,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 628,
+   "no_bmp_task": 149,
+   "no_user_task": 123,
+   "SYS_getAndSetInterruptMaskLevel": 116,
+   "SYS_setInterruptMaskLevel": 103,
+   "flushQueue": 42,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 16,
+   "_vint_dummy_callback": 16
+  },
+  "stats": [
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0756,
+   0.1365,
+   0.1351,
+   0.1384,
+   0.1362,
+   0.1408,
+   0.1406,
+   0.1408,
+   0.1403,
+   0.1389,
+   0.139,
+   0.1405,
+   0.1379,
+   0.138,
+   0.1377,
+   0.1362,
+   0.1356,
+   0.1379,
+   0.1351,
+   0.1366,
+   0.1362,
+   0.1352,
+   0.1384,
+   0.1352,
+   0.1408
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "pcm4",
+   "music": false,
+   "pcm": 3,
+   "dma_bytes": 0,
+   "force_delay": false
+  },
+  "lost_cycles": 10485,
+  "lost_pct_frame": 8.19
+ },
+ "pcm4_pcm3_dma6k": {
+  "frames": 1310,
+  "spin_mean": 2216.9,
+  "spin_min": 2204,
+  "spin_max": 2244,
+  "fns": {
+   "flushQueue": 14948,
+   "read6Btn": 1321,
+   "JOY_update": 1204,
+   "DMA_queueDmaFast": 852,
+   "SYS_doVBlankProcessEx.constprop.1.isra.0": 615,
+   "no_bmp_task": 147,
+   "SYS_getAndSetInterruptMaskLevel": 123,
+   "no_user_task": 123,
+   "SYS_setInterruptMaskLevel": 96,
+   "no_xgm_task": 31,
+   "_VINT": 23,
+   "_vblank_dummy_callback": 17,
+   "_vint_dummy_callback": 16
+  },
+  "stats": [
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   },
+   {
+    "st_load": 0,
+    "st_dmawait": 0,
+    "st_rate": 0,
+    "st_missed": 0,
+    "st_playing": 7,
+    "st_elapsed": 0
+   }
+  ],
+  "audio_rate": 44100,
+  "audio_rms": [
+   0.0716,
+   0.1331,
+   0.1432,
+   0.1425,
+   0.139,
+   0.1348,
+   0.1287,
+   0.1302,
+   0.1426,
+   0.1453,
+   0.1426,
+   0.1329,
+   0.1318,
+   0.131,
+   0.1366,
+   0.1448,
+   0.1411,
+   0.1367,
+   0.1297,
+   0.131,
+   0.1352,
+   0.1475,
+   0.143,
+   0.1375,
+   0.1338
+  ],
+  "frame_cycles": 128005,
+  "condition": {
+   "driver": "pcm4",
+   "music": false,
+   "pcm": 3,
+   "dma_bytes": 6144,
+   "force_delay": false
+  },
+  "lost_cycles": 24838,
+  "lost_pct_frame": 19.4
+ }
+}
